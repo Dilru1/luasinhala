@@ -5,6 +5,10 @@
   </picture>
 </p>
 
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.24753397"><img src="https://zenodo.org/badge/github/1451316622.svg" alt="DOI"></a>
+</p>
+
 #  singlish 
 ## _ සිංහල phonetic input for LuaLaTeX_
 
