@@ -9,12 +9,17 @@
   <a href="https://doi.org/10.5281/zenodo.24753397"><img src="https://zenodo.org/badge/github/1451316622.svg" alt="DOI"></a>
 </p>
 
-#  singlish 
-## _ සිංහල phonetic input for LuaLaTeX_
+# singlish
 
-Type සිංහල phonetically in your LaTeX source.
+## *සිංහල phonetic input for LuaLaTeX*
+
+Type සිංහල phonetically ("Singlish", as typed on phones) in your LaTeX source.
 
 Version 0.3.0 (2026-12-02) · LPPL 1.3c · **the mapping may still change**
+
+The full manual is [`singlish-doc.pdf`](https://mirrors.ctan.org/macros/luatex/latex/singlish/singlish-doc.pdf). Requires LuaLaTeX and LaTeX 2022-11-01 or newer.
+
+
 
 Write `\singlish{mama}` in LaTeX source and get **මම** in the PDF (just like typing with Helakuru). The package converts Helakuru-style romanised ("Singlish") input to Sinhala Unicode and typesets it with a proper OpenType Sinhala font.
 
