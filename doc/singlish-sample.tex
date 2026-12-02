@@ -5,7 +5,7 @@
 \usepackage{booktabs}
 \newcommand\demo[1]{\texttt{\detokenize{#1}} & \singlish{#1}}
 \title{The \texttt{singlish} package --- sample}
-\author{v0.1.0}
+\author{v0.3.0}
 \date{}
 \begin{document}
 \maketitle
@@ -37,6 +37,18 @@ thaarakaa thula sidhu vana nyaShtika prathikriyaa magin
 \textbf{bhaara muuladhravya} nirmaaNaya vee. % (comment stays Latin)
 mehi $^{12}\mathrm{C} + {}^{4}\mathrm{He}$ prathikriyaava
 vaedhagath vee.
+\end{singlishtext}
+
+\section*{Code and display math inside \texttt{singlishtext}}
+\begin{singlishtext}
+mema kotasa \lat{Python} keeta kotasak saha samiikaraNayak
+(\lat{equation}) aethuLath vee:
+\begin{equation}
+E = m c^2
+\end{equation}
+\begin{verbatim}
+import numpy as np
+\end{verbatim}
 \end{singlishtext}
 
 \section*{Fonts}

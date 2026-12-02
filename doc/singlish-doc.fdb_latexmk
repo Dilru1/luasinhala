@@ -1,0 +1,23 @@
+# Fdb version 4
+["pdflatex"] 1796218398.71462 "/home/dilru1/CMB2027/COSMO_SINHALAUP/singlish-0.3.0/singlish/doc/singlish-doc.tex" "singlish-doc.pdf" "singlish-doc" 1796218398.82924 2
+  "/etc/texmf/web2c/texmf.cnf" 1787263399.36231 475 c0e671620eb5563b2130f56340a5fde8 ""
+  "/home/dilru1/CMB2027/COSMO_SINHALAUP/singlish-0.3.0/singlish/doc/singlish-doc.tex" 1796218394.75041 15991 729fec058a743cf83365418d8c410ac3 ""
+  "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
+  "/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty" 1734129479 7984 7dbb9280f03c0a315425f1b4f35d43ee ""
+  "/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty" 1572645307 1057 525c2192b5febbd8c1f662c9468335bb ""
+  "/usr/share/texlive/texmf-dist/tex/latex/base/article.cls" 1748806692 20144 b966087dda3b194755eb460d32e2ef75 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo" 1748806692 8464 f339f4d5391fbe0425b2d94c90e6819e ""
+  "/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty" 1578002852 41601 9cf6c5257b1bc7af01a58859749dd37a ""
+  "/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty" 1748806692 2671 d9941f4bf4750e9b0603c9a2ec54693b ""
+  "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1769369718 41603 27f93b3067076450172040dcd57ca8b3 ""
+  "/usr/share/texmf/web2c/texmf.cnf" 1769369718 41603 27f93b3067076450172040dcd57ca8b3 ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795220775 2236305 13e5abe00398516ad8a75666f4f021a5 ""
+  "singlish-doc.aux" 1796218390.71368 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "singlish-doc.tex" 1796218394.75041 15991 729fec058a743cf83365418d8c410ac3 ""
+  "singlish.sty" 0 -1 0 ""
+  (generated)
+  "singlish-doc.aux"
+  "singlish-doc.log"
+  "singlish-doc.pdf"
+  (rewritten before read)

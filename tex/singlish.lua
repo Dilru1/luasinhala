@@ -1,22 +1,23 @@
--- singlish.lua -- phonetic (Singlish) to Sinhala Unicode transliteration
--- Part of the singlish package.
--- Copyright (C) 2026 Dilruwan
+-- singlish.lua -- Sinhala phonetic (Singlish) input: romanised text to
+-- Sinhala Unicode. Part of the singlish package.
+-- Copyright (C) 2026 Dehiwalage Don Dilruwan
 -- This work may be distributed and/or modified under the conditions of the
 -- LaTeX Project Public License, either version 1.3c of this license or any
 -- later version. The latest version of this license is in
 -- https://www.latex-project.org/lppl.txt
+-- Bug reports: https://github.com/Dilru1/singlish/issues
 --
 -- Usable standalone:   texlua singlish.lua "mama amma"   ->  මම අම්ම
 
 local M = {}
-M.version = "0.2.0"
-M.date    = "2026/11/09"
+M.version = "0.3.0"
+M.date    = "2026/12/02"
 
 local HAL = "\u{0DCA}"   -- ්  al-lakuna (hal kirima)
 local ZWJ = "\u{200D}"
 
 ---------------------------------------------------------------------------
--- Mapping tables (see the mapping specification in doc/)
+-- Mapping tables (see doc/mapping.md)
 ---------------------------------------------------------------------------
 
 -- vowel key -> { independent letter, dependent sign }
@@ -62,15 +63,36 @@ local YA, RA = "ය", "ර"
 
 M.vowels, M.consonants, M.signs = VOWELS, CONSONANTS, SIGNS
 
--- TeX commands whose first N braced arguments (and any [..] options before
--- them) are copied verbatim instead of being transliterated.
+-- TeX commands whose first N braced arguments (and any [..] options and a
+-- star before them) are copied verbatim instead of being transliterated.
+-- An argument may continue on the next source line (singlishtext).
+-- Add your own with \singlishprotect{<name>}{<N>} in LaTeX.
 M.protected = {
   lat = 1, cite = 1, citep = 1, citet = 1, ref = 1, eqref = 1, pageref = 1,
+  autoref = 1, cref = 1, Cref = 1,
   label = 1, url = 1, href = 1, includegraphics = 1, input = 1, include = 1,
   begin = 1, ["end"] = 1, textcolor = 1, color = 1, hspace = 1, vspace = 1,
-  ensuremath = 1, si = 1, SI = 2, unit = 1, num = 1, ce = 1,
+  ensuremath = 1, si = 1, SI = 2, unit = 1, num = 1, qty = 2, ce = 1,
   usepackage = 1, documentclass = 1, newcommand = 2, renewcommand = 2,
 }
+
+-- Environments whose body is math: never transliterated, even across lines.
+M.math_envs = {}
+for _, e in ipairs({ "equation", "align", "gather", "multline", "flalign",
+                     "alignat", "eqnarray", "displaymath", "math", "split",
+                     "dmath" }) do
+  M.math_envs[e] = true; M.math_envs[e .. "*"] = true
+end
+
+-- Environments whose body is copied as is (code listings).
+M.verbatim_envs = {}
+for _, e in ipairs({ "verbatim", "Verbatim", "BVerbatim", "LVerbatim",
+                     "lstlisting", "minted", "comment", "alltt" }) do
+  M.verbatim_envs[e] = true; M.verbatim_envs[e .. "*"] = true
+end
+
+-- How unknown letters are reported: "off", "warn" (default) or "error".
+M.check = "warn"
 
 ---------------------------------------------------------------------------
 -- helpers
@@ -85,52 +107,104 @@ end
 
 local function is_letter(c) return c:match("^[A-Za-z@]$") ~= nil end
 
--- copy a balanced {...} group starting at i (s:sub(i,i) == "{"); returns new i
-local function copy_group(s, i, out, open, close)
-  open, close = open or "{", close or "}"
-  local depth, j = 0, i
-  while j <= #s do
-    local c = s:sub(j, j)
-    if c == "\\" then
-      out[#out + 1] = s:sub(j, j + 1); j = j + 2
-    else
-      if c == open then depth = depth + 1
-      elseif c == close then depth = depth - 1 end
-      out[#out + 1] = c; j = j + 1
-      if depth == 0 then return j end
-    end
-  end
-  return j
+local function pesc(s) return (s:gsub("%p", "%%%0")) end
+
+-- position of "\end{name}" (spaces allowed before "{") at or after i
+local function find_end(s, i, name)
+  return s:find("\\end%s*{" .. pesc(name) .. "}", i)
+end
+
+-- the run of ASCII letters around position i (for messages)
+local function word_at(s, i)
+  local a, b = i, i
+  while a > 1 and s:sub(a - 1, a - 1):match("%a") do a = a - 1 end
+  while b < #s and s:sub(b + 1, b + 1):match("%a") do b = b + 1 end
+  return s:sub(a, b)
 end
 
 ---------------------------------------------------------------------------
 -- the converter
 ---------------------------------------------------------------------------
--- state.math is kept across calls so a math span may cover several lines
--- (used by the line-by-line `sinhala' environment).
+-- The state table is kept across calls so that math, a protected argument
+-- or a verbatim block may cover several source lines (used line by line by
+-- the singlishtext environment):
+--   math    false | "$" | "$$" | "\\(" | "\\[" | "env"
+--   mathenv name of the math environment when math == "env"
+--   prot    nil | { left = arguments still to copy, depth, open, close }
+--   verbenv nil | name of the verbatim environment being copied
 
 function M.new_state() return { math = false } end
 
-function M.convert(s, state)
+-- M.check_convert returns the converted string and a list of messages about
+-- the input (unknown letters, visarga before a vowel); the list may be empty.
+-- M.convert returns only the string (unchanged interface since v0.1).
+function M.check_convert(s, state)
   state = state or M.new_state()
-  local out, i, n = {}, 1, #s
+  local out, msgs, i, n = {}, {}, 1, #s
   local pending = nil          -- consonant waiting for a vowel
+  local reported = {}
 
   local function flush()       -- consonant with no vowel -> hal kirima
     if pending then out[#out + 1] = pending .. HAL; pending = nil end
+  end
+  local function report(msg)
+    if not reported[msg] then reported[msg] = true; msgs[#msgs + 1] = msg end
   end
 
   while i <= n do
     local c = s:sub(i, i)
 
+    -- ---------------------------------------------------- verbatim block
+    if state.verbenv then
+      local a, b = find_end(s, i, state.verbenv)
+      if a then
+        out[#out + 1] = s:sub(i, b); i = b + 1; state.verbenv = nil
+      else
+        out[#out + 1] = s:sub(i); i = n + 1
+      end
+
+    -- ---------------------------------------------------- protected argument
+    elseif state.prot then
+      local p = state.prot
+      if p.depth > 0 then
+        if c == "\\" then
+          out[#out + 1] = s:sub(i, i + 1); i = i + 2
+        else
+          if c == p.open then p.depth = p.depth + 1
+          elseif c == p.close then p.depth = p.depth - 1 end
+          out[#out + 1] = c; i = i + 1
+          if p.depth == 0 then
+            if p.open == "{" then p.left = p.left - 1 end
+            if p.left <= 0 then state.prot = nil end
+          end
+        end
+      else                                  -- waiting for [..] or {..}
+        if c == "*" or c == " " or c == "\t" then
+          out[#out + 1] = c; i = i + 1
+        elseif c == "[" or c == "{" then
+          p.depth, p.open, p.close = 1, c, (c == "[" and "]" or "}")
+          out[#out + 1] = c; i = i + 1
+        else
+          state.prot = nil                  -- argument missing: stop here
+        end
+      end
+
     -- ---------------------------------------------------------- math mode
-    if state.math then
+    elseif state.math then
       if c == "\\" then
-        local nxt = s:sub(i + 1, i + 1)
-        out[#out + 1] = c .. nxt; i = i + 2
-        if (state.math == "\\(" and nxt == ")") or
-           (state.math == "\\[" and nxt == "]") then state.math = false end
-      elseif c == "$" then
+        if state.math == "env" and find_end(s, i, state.mathenv) == i then
+          local _, b = find_end(s, i, state.mathenv)
+          out[#out + 1] = s:sub(i, b); i = b + 1
+          state.math, state.mathenv = false, nil
+        else
+          local nxt = s:sub(i + 1, i + 1)
+          out[#out + 1] = c .. nxt; i = i + 2
+          if (state.math == "\\(" and nxt == ")") or
+             (state.math == "\\[" and nxt == "]") then state.math = false end
+        end
+      elseif c == "%" then
+        out[#out + 1] = s:sub(i); i = n + 1
+      elseif c == "$" and (state.math == "$" or state.math == "$$") then
         if state.math == "$$" and s:sub(i + 1, i + 1) == "$" then
           out[#out + 1] = "$$"; i = i + 2; state.math = false
         elseif state.math == "$" then
@@ -158,19 +232,24 @@ function M.convert(s, state)
         local j = i + 1
         while j <= n and is_letter(s:sub(j, j)) do j = j + 1 end
         local name = s:sub(i + 1, j - 1)
-        out[#out + 1] = s:sub(i, j - 1); i = j
-        local nargs = M.protected[name]
-        if nargs then
-          -- copy optional star, spaces, [..] options and N braced arguments
-          local copied = 0
-          while i <= n do
-            local d = s:sub(i, i)
-            if d == "*" or d == " " then out[#out + 1] = d; i = i + 1
-            elseif d == "[" then i = copy_group(s, i, out, "[", "]")
-            elseif d == "{" and copied < nargs then
-              i = copy_group(s, i, out); copied = copied + 1
-            else break end
-            if copied == nargs and s:sub(i, i) ~= "{" then break end
+        local env = (name == "begin") and s:match("^%s*{([^}]*)}", j)
+        if env and (M.math_envs[env] or M.verbatim_envs[env]) then
+          local _, b = s:find("^%s*{[^}]*}", j)
+          out[#out + 1] = s:sub(i, b); i = b + 1
+          if M.math_envs[env] then state.math, state.mathenv = "env", env
+          else state.verbenv = env end
+        elseif name == "verb" then          -- \verb|...| / \verb*|...|
+          local k = j
+          if s:sub(k, k) == "*" then k = k + 1 end
+          local delim = s:sub(k, k)
+          local close = delim ~= "" and s:find(delim, k + 1, true)
+          local stop = close or n
+          out[#out + 1] = s:sub(i, stop); i = stop + 1
+        else
+          out[#out + 1] = s:sub(i, j - 1); i = j
+          local nargs = M.protected[name]
+          if nargs and nargs > 0 then
+            state.prot = { left = nargs, depth = 0 }
           end
         end
       else                                  -- control symbol: \\ \, \% ...
@@ -207,16 +286,26 @@ function M.convert(s, state)
         else out[#out + 1] = vow[1] end
         i = i + #vk
       elseif SIGNS[c] then
+        if c == "H" and longest(VOWELS, s, i + 1, 3) then
+          report(("visarga `H' before a vowel in `%s' (prints ඃ)"):format(word_at(s, i)))
+        end
         if pending then out[#out + 1] = pending; pending = nil end
         out[#out + 1] = SIGNS[c]; i = i + 1
       else
+        if c:match("%a") then
+          report(("letter `%s' has no Sinhala mapping in `%s' (use \\lat{...} for Latin text)")
+            :format(c, word_at(s, i)))
+        end
         flush(); out[#out + 1] = c; i = i + 1   -- digits, punctuation, UTF-8
       end
     end
   end
   flush()
-  return table.concat(out)
+  return table.concat(out), msgs
 end
+
+function M.convert(s, state) return (M.check_convert(s, state)) end
+M.convert_quiet = M.convert      -- name used by singlish.sty for bookmarks
 
 ---------------------------------------------------------------------------
 -- Sinhala dummy text (like lipsum): pseudo-words built from syllables.
@@ -277,9 +366,53 @@ end
 -- TeX interface
 ---------------------------------------------------------------------------
 
+local function lineno()
+  return (status and status.linenumber) or (tex and tex.inputlineno) or 0
+end
+
+local function warn(msg, line)
+  texio.write_nl("term and log",
+    ("Package singlish Warning: %s on input line %d."):format(msg, line))
+  texio.write_nl("term and log", "")
+end
+
+local function raise(msg, line)
+  tex.error(("Package singlish Error: %s (input line %d)"):format(msg, line),
+    { "Wrap Latin words in \\lat{...}, or fix the spelling.",
+      "Use the package option check=warn or check=off to continue." })
+end
+
+-- report messages now (warn) or as errors (error); errors raised from the
+-- input callback are kept until the end of the environment
+local deferred = {}
+local function emit(msgs, line, can_raise)
+  if M.check == "off" then return end
+  for _, m in ipairs(msgs) do
+    if M.check == "error" then
+      if can_raise then raise(m, line)
+      else deferred[#deferred + 1] = { m, line } end
+    else
+      warn(m, line)
+    end
+  end
+end
+
+local function flush_deferred()
+  local d = deferred; deferred = {}
+  for _, e in ipairs(d) do raise(e[1], e[2]) end
+end
+
 -- \singlish{...}: argument arrives detokenized
 function M.print(s)
-  tex.sprint(M.convert(s))
+  local text, msgs = M.check_convert(s)
+  emit(msgs, lineno(), true)
+  tex.sprint(text)
+end
+
+-- \singlishprotect{name}{n}
+function M.protect(name, n)
+  name = name:gsub("^%s*\\", ""):gsub("%s", "")
+  M.protected[name] = tonumber(n) or 1
 end
 
 -- \silipsum[spec] / \silipsum*[spec] (star: no \par, one running paragraph)
@@ -291,37 +424,63 @@ function M.print_lipsum(spec, star)
   end
 end
 
--- `singlishtext' environment: transliterate source lines until \end{singlishtext}
-local env_state, env_depth = nil, 0
+-- `singlishtext' environment: transliterate source lines until
+-- \end{singlishtext}. If \end{document} is reached first, conversion stops
+-- there with a warning, so a missing \end never swallows the rest.
+local env_state, env_active = nil, false
 local function line_filter(line)
-  local stop = line:find("\\end%s*{singlishtext}")
+  local stop = (not env_state.verbenv) and line:find("\\end%s*{singlishtext}")
   if stop then
     local head, tail = line:sub(1, stop - 1), line:sub(stop)
+    local text, msgs = M.check_convert(head, env_state)
+    emit(msgs, lineno(), false)
     M.stop_env()
-    return M.convert(head, env_state) .. tail
+    return text .. tail
   end
-  return M.convert(line, env_state)
+  if line:find("\\end%s*{document}") then
+    M.stop_env()
+    warn("singlishtext environment not closed before \\end{document}", lineno())
+    return line
+  end
+  local text, msgs = M.check_convert(line, env_state)
+  emit(msgs, lineno(), false)
+  return text
 end
 
 function M.start_env()
-  env_state = M.new_state()
+  if env_active then M.stop_env() end
+  env_state, env_active = M.new_state(), true
   luatexbase.add_to_callback("process_input_buffer", line_filter, "singlish")
 end
 
 function M.stop_env()
+  env_active = false
   if luatexbase.in_callback("process_input_buffer", "singlish") then
     luatexbase.remove_from_callback("process_input_buffer", "singlish")
   end
 end
 
+-- called by \end{singlishtext}
+function M.end_env()
+  if env_active then M.stop_env() end   -- e.g. \end{singlishtext} from a macro
+  flush_deferred()
+end
+
 ---------------------------------------------------------------------------
 -- command line use: texlua singlish.lua "text"
+-- messages go to stderr
 ---------------------------------------------------------------------------
 if arg and arg[0] and arg[0]:match("singlish%.lua$") and not (tex and tex.sprint) then
+  local function run(line, st, ln)
+    local text, msgs = M.check_convert(line, st)
+    for _, m in ipairs(msgs) do io.stderr:write(("line %d: %s\n"):format(ln, m)) end
+    print(text)
+  end
   if #arg == 0 then
-    for line in io.lines() do print(M.convert(line)) end
+    local st, ln = M.new_state(), 0
+    for line in io.lines() do ln = ln + 1; run(line, st, ln) end
   else
-    print(M.convert(table.concat(arg, " ")))
+    run(table.concat(arg, " "), nil, 1)
   end
 end
 

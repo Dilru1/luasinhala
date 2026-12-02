@@ -71,3 +71,14 @@ mama, oyaa?	මම, ඔයා?
 2026 mama	2026 මම
 මම mama	මම මම
 mama % kaka	මම % kaka
+# --- v0.3: math and verbatim environments, \verb, more protected commands
+\begin{equation} x = a \end{equation} mama	\begin{equation} x = a \end{equation} මම
+\begin{align*} a &= b \end{align*} mama	\begin{align*} a &= b \end{align*} මම
+\verb|abc| mama	\verb|abc| මම
+\verb*+a b+ mama	\verb*+a b+ මම
+\cref{sec:a} mama	\cref{sec:a} මම
+\qty{3}{km} mama	\qty{3}{km} මම
+\begin{itemize} mama	\begin{itemize} මම
+# --- vowel hiatus with the separator
+a|i	අඉ
+ka|u	කඋ

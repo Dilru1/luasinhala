@@ -1,13 +1,13 @@
-# singlish mapping specification — v0.1 (draft, not frozen)
+# singlish mapping specification for v0.3 (draft)
 
-## Principles
+## Rules 
 
 1. **Longest match wins.** Keys of 3, then 2, then 1 characters are tried. `th` is ත, never ට + h.
 2. **Case-sensitive.** Capitals give aspirated or retroflex variants (`K` ඛ, `N` ණ, `L` ළ).
 3. **t/d are retroflex, th/dh are dental**: `t` ට, `th` ත, `d` ඩ, `dh` ද.
 4. **Vowel length is explicit.** `a` short, `aa` long: `thaaththaa` → තාත්තා.
 5. **A consonant with no vowel gets hal kirima (්).** `amma` → අම්ම.
-6. **`|` is a silent separator.** `k|ra` → ක්ර.
+6. **`|` is a silent separator.** `k|ra` → ක්ර; between vowels it keeps them apart: `a|i` → අඉ, `ka|u` → කඋ.
 
 ## Vowels
 
@@ -61,7 +61,18 @@ Others: `y` ය · `r` ර · `l` ල · `L` ළ · `v`/`w` ව · `sh` ශ · `
 
 ## Pass-through
 
-TeX control sequences, math, comments, Unicode Sinhala, digits and punctuation are copied unchanged. The first argument of these commands is never converted: `\lat \cite \citep \citet \ref \eqref \pageref \label \url \href \includegraphics \input \include \begin \end \textcolor \color \hspace \vspace \ensuremath \si \num \unit \ce` (and both arguments of `\SI`).
+TeX control sequences, math, comments, Unicode Sinhala, digits and punctuation are copied unchanged. Math includes `$..$`, `$$..$$`, `\(..\)`, `\[..\]` and the bodies of `equation`, `align`, `gather`, `multline`, `flalign`, `alignat`, `eqnarray`, `displaymath`, `math`, `split`, `dmath` (starred forms too). The bodies of `verbatim`, `Verbatim`, `BVerbatim`, `LVerbatim`, `lstlisting`, `minted`, `comment`, `alltt` and `\verb|..|` are copied as they are.
+
+The first argument of these commands is never converted: `\lat \cite \citep \citet \ref \eqref \pageref \autoref \cref \Cref \label \url \href \includegraphics \input \include \begin \end \textcolor \color \hspace \vspace \ensuremath \si \num \unit \ce \usepackage \documentclass` (and both arguments of `\SI`, `\qty`, `\newcommand`, `\renewcommand`). More can be added with `\singlishprotect{name}{n}`. In `singlishtext`, math, a protected argument and a verbatim block may continue over several lines.
+
+## Checks
+
+With `check=warn` (default) or `check=error`, the converter reports:
+
+- an ASCII letter with no mapping (`c`, `q`, `z` not followed by `g j D d b`, `x`/`H` are mapped), e.g. Latin text not wrapped in `\lat{}`;
+- a visarga `H` directly before a vowel (`prasHana` → ප්‍රසඃඅන), almost always a typo for `h` or `n`.
+
+Text inside math, protected arguments, verbatim and comments is not checked.
 
 ## Open questions before v1.0
 

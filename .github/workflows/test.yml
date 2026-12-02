@@ -1,7 +1,7 @@
 name: test
 on: [push, pull_request]
 jobs:
-  test:
+  converter:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -9,3 +9,21 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y texlive-luatex
       - name: Run transliteration tests
         run: texlua tests/run.lua
+
+  documents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LuaLaTeX and packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-luatex texlive-latex-recommended \
+                                  texlive-latex-extra make zip
+      - name: Build the sample and the manual
+        run: make sample doc
+      - name: Build the CTAN zip
+        run: make ctan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: singlish-ctan
+          path: singlish-*.zip
