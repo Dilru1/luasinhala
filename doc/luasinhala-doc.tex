@@ -67,33 +67,33 @@ academic writing in many disciplines. It is built on top of \TeX, the
 typesetting engine that Donald Knuth originally developed to print
 mathematics to the standard of the best books~\cite{knuth}. What makes
 \LaTeX\ special is the structure it adds on top of \TeX, which makes it
-practical for everyday papers, theses and books~\cite{lamport}. It is the
+practical for everyday papers theses and books~\cite{lamport}. It is the
 normal way to write in mathematics, physics, astronomy, computer science and
-statistics, and is widely used in engineering, economics, linguistics and the
-humanities. Equations are typed as text and come out correctly spaced;
+statistics, and is widely used in linguistics and the
+humanities as well. Equations are typed as text and come out correctly spaced,
 sections, figures, equations and references are numbered and cross-referenced
-automatically; bibliographies follow any journal's style; and a 300-page
+automatically, bibliographies follow any journal's style and a 300-page
 thesis behaves as reliably as a short note. Because the source is plain text,
 it can be kept under version control, written together on Overleaf and still
-compiled decades later, and \TeX\ itself is free on every platform. The
-benefits go beyond science: in the humanities, for example, \LaTeX\ offers
-packages for critical editions, linguistic glosses and texts in several
-scripts. This matters for Sinhala, whose script is also used for Pali and
-Sanskrit.
+compiled decades later and \TeX\ itself is free on every platform. The benefits 
+go beyond science: for example, in humanities,  \LaTeX\
+offers packages for critical editions, linguistic glosses and texts in
+several scripts. This matters for Sinhala language whose script is also used for
+Pali and Sanskrit.
 
 \subsection{A brief history of Sinhala in \TeX}
 
 The first support for Sinhala in \TeX\ came in the 1990s. Yannis Haralambous
-designed \textsc{Metafont} fonts and a preprocessor for Sinhala, with funding
-from the Wellcome Institute for the History of Medicine in London, which used
+designed \textsc{Metafont} fonts and a preprocessor for Sinhala with funding
+from the Wellcome Institute for the History of Medicine in London, They used
 them for its catalogue of Sinhala manuscripts~\cite{sinhala-ctan,somadasa}.
 Vasantha Saparamadu later added the \emph{samanala} transcription scheme of
 Prasad Dharmasena. The result is the CTAN package \pkg{sinhala}, version
 2.1.1, released in 1996 and unchanged since~\cite{sinhala-ctan}. For a
-low-resource language like Sinhala, this was a real achievement for its time.
-However, the package predates Unicode: text is written in a transcription,
-converted by an external program before \LaTeX\ runs, and set in bitmap-era
-fonts.
+low-resource language like Sinhala, this was a real achievement for 
+its time. However, the package predates Unicode: text is written in a 
+transcription, converted by an external program before \LaTeX\ runs and set 
+in bitmap-era fonts. 
 
 Sinhala entered the Unicode Standard with version~3.0 in 1999~\cite{unicode},
 in the block U+0D80 to U+0DFF. However, for many years most printed Sinhala
@@ -101,15 +101,15 @@ in Sri Lanka was still produced with legacy fonts that put Sinhala letters in
 the slots of Latin characters, such as the hugely popular FM Abhaya.
 Good-quality free Unicode fonts came later. Notable examples are Abhaya Libre,
 a complete Unicode redrawing of FM Abhaya~\cite{abhaya}, and Google's Noto
-Sans Sinhala and Noto Serif Sinhala~\cite{noto}.
-
-Unicode engines then made such fonts usable in \TeX. Xe\TeX\ and Lua\TeX\
+Sans Sinhala and Noto Serif Sinhala~\cite{noto}. Unicode engines then made such 
+fonts usable in \TeX. Xe\TeX\ and Lua\TeX\
 load OpenType fonts directly through \pkg{fontspec}~\cite{fontspec}, and
-since 2020 Lua\LaTeX\ uses the HarfBuzz shaping engine, which handles complex
-scripts such as Sinhala correctly~\cite{hosny,fischer}. \pkg{babel} provides a
+since 2020 Lua\LaTeX\ uses the \emph{"HarfBuzz shaping engine"}, which handles 
+complex scripts such as Sinhala correctly~\cite{hosny,fischer}. 
+\pkg{babel} provides a
 Sinhala locale with translated captions~\cite{babel}. So by now Sinhala
-\emph{can} be typeset well with \LaTeX, provided the author types Sinhala
-Unicode, which needs a Sinhala keyboard layout and is awkward in many text
+\emph{can} be typeset well with \LaTeX provided the author types Sinhala
+Unicode which needs a Sinhala keyboard layout and is awkward in many text
 editors.
 
 \subsection{What \pkg{luasinhala} does}
