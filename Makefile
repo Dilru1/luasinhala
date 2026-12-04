@@ -1,7 +1,8 @@
-VERSION := $(shell sed -n 's/^M.version *= *"\(.*\)"/\1/p' tex/singlish.lua)
+VERSION := $(shell sed -n 's/^M.version *= *"\(.*\)"/\1/p' tex/luasinhala.lua)
 export TEXINPUTS := $(CURDIR)/tex:$(CURDIR)/fonts:
 export LUAINPUTS := $(CURDIR)/tex:
-# let fontspec/luaotfload find the bundled fonts without installing them
+# let fontspec/luaotfload find the fonts in fonts/ (for building the documentation;
+# the fonts are NOT part of the CTAN package)
 export OSFONTDIR := $(CURDIR)/fonts
 
 .PHONY: test sample doc logo ctan overleaf clean
@@ -10,36 +11,36 @@ test:
 	texlua tests/run.lua
 
 overleaf:
-	rm -f singlish-overleaf.zip
-	zip -qj singlish-overleaf.zip overleaf/main.tex overleaf/latexmkrc tex/singlish.sty tex/singlish.lua fonts/*
-	@echo "built singlish-overleaf.zip"
+	rm -f luasinhala-overleaf.zip
+	zip -qj luasinhala-overleaf.zip overleaf/main.tex overleaf/latexmkrc tex/luasinhala.sty tex/luasinhala.lua fonts/*
+	@echo "built luasinhala-overleaf.zip"
 
 sample:
-	cd doc && lualatex -interaction=nonstopmode -halt-on-error singlish-sample.tex
+	cd doc && lualatex -interaction=nonstopmode -halt-on-error luasinhala-sample.tex
 
 doc:
-	cd doc && lualatex -interaction=nonstopmode -halt-on-error singlish-doc.tex \
-	       && lualatex -interaction=nonstopmode -halt-on-error singlish-doc.tex
+	cd doc && lualatex -interaction=nonstopmode -halt-on-error luasinhala-doc.tex \
+	       && lualatex -interaction=nonstopmode -halt-on-error luasinhala-doc.tex
 
 logo:
-	cd logo && xelatex -interaction=nonstopmode -halt-on-error singlish-logo.tex \
-	  && xelatex -interaction=nonstopmode -halt-on-error -jobname=singlish-logo-dark '\def\inkcolor{FFFFFF}\input{singlish-logo.tex}' \
-	  && xelatex -interaction=nonstopmode -halt-on-error singlish-icon.tex \
-	  && for f in singlish-logo singlish-logo-dark singlish-icon; do pdftocairo -svg $$f.pdf $$f.svg; done \
-	  && rsvg-convert -w 1200 singlish-logo.svg -o singlish-logo.png \
-	  && rsvg-convert -w 1200 singlish-logo-dark.svg -o singlish-logo-dark.png \
-	  && rsvg-convert -w 512 -h 512 singlish-icon.svg -o singlish-icon.png \
-	  && rm -f *.aux *.log singlish-logo-dark.pdf
+	cd logo && xelatex -interaction=nonstopmode -halt-on-error luasinhala-logo.tex \
+	  && xelatex -interaction=nonstopmode -halt-on-error -jobname=luasinhala-logo-dark '\def\inkcolor{FFFFFF}\input{luasinhala-logo.tex}' \
+	  && xelatex -interaction=nonstopmode -halt-on-error luasinhala-icon.tex \
+	  && for f in luasinhala-logo luasinhala-logo-dark luasinhala-icon; do pdftocairo -svg $$f.pdf $$f.svg; done \
+	  && rsvg-convert -w 1200 luasinhala-logo.svg -o luasinhala-logo.png \
+	  && rsvg-convert -w 1200 luasinhala-logo-dark.svg -o luasinhala-logo-dark.png \
+	  && rsvg-convert -w 512 -h 512 luasinhala-icon.svg -o luasinhala-icon.png \
+	  && rm -f *.aux *.log luasinhala-logo-dark.pdf
 
-# CTAN wants a single top-level directory named after the package
+# CTAN wants a single top-level directory named after the package.
+# Third-party fonts are not included (CTAN keeps fonts in its own packages).
 ctan: test sample doc
-	rm -rf build && mkdir -p build/singlish
-	cp README.md CHANGELOG.md CITATION.cff tex/singlish.sty tex/singlish.lua build/singlish/
-	cp doc/singlish-doc.tex doc/singlish-doc.pdf doc/singlish-sample.tex doc/singlish-sample.pdf doc/mapping.md build/singlish/
-	mkdir -p build/singlish/fonts && cp fonts/* build/singlish/fonts/
-	mkdir -p build/singlish/logo && cp logo/* build/singlish/logo/
-	cd build && zip -qr ../singlish-$(VERSION).zip singlish
-	@echo "built singlish-$(VERSION).zip"
+	rm -rf build && mkdir -p build/luasinhala
+	cp README.md CHANGELOG.md CITATION.cff tex/luasinhala.sty tex/luasinhala.lua build/luasinhala/
+	cp doc/luasinhala-doc.tex doc/luasinhala-doc.pdf doc/luasinhala-sample.tex doc/luasinhala-sample.pdf doc/mapping.md build/luasinhala/
+	mkdir -p build/luasinhala/logo && cp logo/* build/luasinhala/logo/
+	cd build && zip -qr ../luasinhala-$(VERSION).zip luasinhala
+	@echo "built luasinhala-$(VERSION).zip"
 
 clean:
-	rm -rf build singlish-*.zip doc/*.aux doc/*.log doc/*.out doc/*.toc
+	rm -rf build luasinhala-*.zip doc/*.aux doc/*.log doc/*.out doc/*.toc

@@ -1,6 +1,6 @@
-# singlish mapping specification for v0.3 (draft)
+# luasinhala (Singlish input) mapping specification — v0.4 (draft, not frozen)
 
-## Rules 
+## Principles
 
 1. **Longest match wins.** Keys of 3, then 2, then 1 characters are tried. `th` is ත, never ට + h.
 2. **Case-sensitive.** Capitals give aspirated or retroflex variants (`K` ඛ, `N` ණ, `L` ළ).

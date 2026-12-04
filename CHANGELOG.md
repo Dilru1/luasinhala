@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.0 (2026-12-04)
+
+- The package is renamed from `singlish` to **`luasinhala`**, following the
+  CTAN review ("Singlish" is best known as the colloquial English of
+  Singapore). Load it with `\usepackage{luasinhala}`; the files are
+  `luasinhala.sty` and `luasinhala.lua`. All commands (`\singlish`,
+  `singlishtext`, `\lat`, …) and options are unchanged, so existing
+  documents only need the new package name.
+- The fonts are no longer part of the CTAN package (CTAN keeps fonts in
+  their own packages). Get them from Google Fonts or your system; the
+  repository still keeps Abhaya Libre and Noto Sans Sinhala in `fonts/`
+  for Overleaf users.
+- Messages now read "Package luasinhala Warning/Error".
+- Repository moved to https://github.com/Dilru1/luasinhala (the old
+  address redirects).
+
 ## 0.3.0 (2026-12-02)
 
 No input that worked before produces different output, except the fixes marked *fix*.
@@ -18,7 +34,7 @@ No input that worked before produces different output, except the fixes marked *
 - `singlishtext`: if `\end{singlishtext}` is missing, conversion stops at `\end{document}` with a warning.
 - `\singlish`, `\sing`, `\singlishraw` and `\lat` are now defined with `\NewDocumentCommand` (still robust in headings and captions).
 - Requires LaTeX 2022-11-01 or newer (needed by the option handling; 0.2.0 wrongly said 2022-06-01).
-- New user manual `doc/singlish-doc.pdf` (`make doc`); `make ctan` includes it.
+- New user manual `doc/singlish-doc.pdf`, with an introduction on LaTeX for academic writing and the history of Sinhala in TeX, with references (`make doc`); `make ctan` includes it.
 - CI also compiles the sample, the manual and the CTAN zip with LuaLaTeX.
 - Logo (`logo/`: SVG, PNG and PDF, light and dark versions, square icon), shown in the README and on the manual's title page.
 - `CITATION.cff` and a "Citing" section in the README and manual.

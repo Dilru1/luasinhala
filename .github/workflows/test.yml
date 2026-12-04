@@ -25,5 +25,5 @@ jobs:
         run: make ctan
       - uses: actions/upload-artifact@v4
         with:
-          name: singlish-ctan
-          path: singlish-*.zip
+          name: luasinhala-ctan
+          path: luasinhala-*.zip

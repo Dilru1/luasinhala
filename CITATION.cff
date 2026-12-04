@@ -1,32 +1,32 @@
 cff-version: 1.2.0
-message: "If you use singlish in a publication, please cite it as below."
-title: "singlish: Sinhala phonetic input for LuaLaTeX"
+message: "If you use luasinhala in a publication, please cite it as below."
+title: "luasinhala: Sinhala phonetic input for LuaLaTeX"
 type: software
 authors:
   - given-names: Dilruwan
     family-names: Dehiwalage Don
     orcid: "https://orcid.org/0009-0005-7047-365X"
-version: 0.3.0
+version: 0.4.0
 doi: 10.5281/zenodo.24753397
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24753397
-    description: All versions of singlish (concept DOI)
+    description: All versions (concept DOI)
   - type: doi
     value: 10.5281/zenodo.24753398
-    description: singlish version 0.3.0
-    
-date-released: 2026-12-02
+    description: Version 0.3.0 (released as singlish)
+date-released: 2026-12-04
 license: LPPL-1.3c
-repository-code: "https://github.com/Dilru1/singlish"
-url: "https://github.com/Dilru1/singlish"
+repository-code: "https://github.com/Dilru1/luasinhala"
+url: "https://github.com/Dilru1/luasinhala"
 keywords:
   - LaTeX
   - LuaLaTeX
   - Sinhala
   - transliteration
   - Unicode
+  - Singlish
 abstract: >-
-  A LuaLaTeX package to type Sinhala in LaTeX source with Helakuru-style
+  A LuaLaTeX package (formerly called singlish) to type Sinhala in LaTeX source with Helakuru-style
   romanised input (Singlish), converted to Sinhala Unicode in Lua and set in
   OpenType Sinhala fonts.

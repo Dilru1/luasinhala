@@ -1,6 +1,6 @@
 -- texlua tests/run.lua   (run from the repository root)
 package.path = "tex/?.lua;" .. package.path
-local singlish = require("singlish")
+local singlish = require("luasinhala")
 
 local function hex(s)
   local t = {}

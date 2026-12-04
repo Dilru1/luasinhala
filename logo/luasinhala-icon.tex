@@ -1,0 +1,12 @@
+% luasinhala logo -- build with: make logo (XeLaTeX or LuaLaTeX)
+% Colours: maroon #8D153A, gold #E9A23B, ink #1D1B20 (white on dark backgrounds)
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\newfontfamily\sinfont{AbhayaLibre-Bold.ttf}[Path=../fonts/, Script=Sinhala]
+\definecolor{maroon}{HTML}{8D153A}\definecolor{gold}{HTML}{E9A23B}
+\begin{document}
+\begin{tikzpicture}
+  \fill[gold, rounded corners=56pt] (0,0) rectangle (256pt,256pt);
+  \node[inner sep=0, text=maroon, font=\sinfont\fontsize{176}{176}\selectfont] at (128pt,122pt) {සි};
+\end{tikzpicture}
+\end{document}

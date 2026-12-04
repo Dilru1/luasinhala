@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="logo/singlish-logo-dark.svg">
-    <img src="logo/singlish-logo.svg" alt="singlish: si → සි" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="logo/luasinhala-logo-dark.svg">
+    <img src="logo/luasinhala-logo.svg" alt="luasinhala: si → සි" width="360">
   </picture>
 </p>
 
@@ -9,23 +9,24 @@
   <a href="https://doi.org/10.5281/zenodo.24753397"><img src="https://zenodo.org/badge/github/1451316622.svg" alt="DOI"></a>
 </p>
 
-# singlish
+# luasinhala
 
 ## *සිංහල phonetic input for LuaLaTeX*
 
-Type සිංහල phonetically ("Singlish", as typed on phones) in your LaTeX source.
+Type සිංහල phonetically in your LaTeX source, the way it is typed on phones.
+In Sri Lanka this romanised Sinhala is called *Singlish* (not to be confused with
+the colloquial English of Singapore), which is why the commands are called
+`\singlish{...}` and `singlishtext`.
 
-Version 0.3.0 (2026-12-02) · LPPL 1.3c · **the mapping may still change**
+Version 0.4.0 (2026-12-04) · LPPL 1.3c · **the mapping may still change**
 
-The full manual is [`singlish-doc.pdf`](https://mirrors.ctan.org/macros/luatex/latex/singlish/singlish-doc.pdf). Requires LuaLaTeX and LaTeX 2022-11-01 or newer.
+The full manual is [`doc/luasinhala-doc.pdf`](doc/luasinhala-doc.pdf). Requires LuaLaTeX and LaTeX 2022-11-01 or newer.
 
-
-
-Write `\singlish{mama}` in LaTeX source and get **මම** in the PDF (just like typing with Helakuru). The package converts Helakuru-style romanised ("Singlish") input to Sinhala Unicode and typesets it with a proper OpenType Sinhala font.
+Write `\singlish{mama}` in LaTeX source and get **මම** in the PDF (just like typing with Helakuru). The package converts Helakuru-style romanised input to Sinhala Unicode and typesets it with a proper OpenType Sinhala font.
 
 ```latex
 \documentclass{article}
-\usepackage[font=abhaya, headfont=noto-sans, sinhalanames]{singlish}
+\usepackage[font=abhaya, headfont=noto-sans, sinhalanames]{luasinhala}
 \title{\singlish{siigiriya}}
 \begin{document}
 \maketitle
@@ -40,13 +41,32 @@ thaarakaa thuLa sidhu vana nyaShtika prathikriyaa
 \end{document}
 ```
 
-The full manual is [`doc/singlish-doc.pdf`](doc/singlish-doc.pdf). Requires LaTeX 2022-11-01 or newer.
-
 Compile with **LuaLaTeX** (on Overleaf: Menu → Compiler → LuaLaTeX, or add the `latexmkrc` file from [`overleaf/`](overleaf/)).
+
+## Fonts
+
+The package needs a Sinhala OpenType font. **Fonts are not included in the CTAN package**; get them from:
+
+- [Google Fonts](https://fonts.google.com/?subset=sinhala): Noto Sans Sinhala, Noto Serif Sinhala, Abhaya Libre, Yaldevi, Gemunu Libre (all free, OFL)
+- your system: most Linux distributions package Noto Sans Sinhala (e.g. `fonts-noto-core` on Debian/Ubuntu); Windows has Iskoola Pota
+
+Either install the font, or put its `.ttf` files next to your document (handy on Overleaf). For convenience, this repository keeps Abhaya Libre and Noto Sans Sinhala in [`fonts/`](fonts/).
+
+| Option | Font | License |
+| --- | --- | --- |
+| `font=noto-sans` (default) | Noto Sans Sinhala | OFL |
+| `font=noto-serif` | Noto Serif Sinhala | OFL |
+| `font=abhaya` | Abhaya Libre | OFL |
+| `font=yaldevi` | Yaldevi | OFL |
+| `font=gemunu` | Gemunu Libre | OFL |
+| `font=iskoola` | Iskoola Pota (Windows only) | proprietary |
+| `font={Any Font}` | any installed Sinhala font | |
+
+Each known font is already scaled to sit well beside Latin text (`scale=`). For a known font, files next to your document are used first: with `font=abhaya`, the package looks for `AbhayaLibre-Regular.ttf` and `AbhayaLibre-Bold.ttf` in the project folder, then for an installed *Abhaya Libre*. File stems: `NotoSansSinhala`, `NotoSerifSinhala`, `AbhayaLibre`, `Yaldevi`, `GemunuLibre`.
 
 ## Related packages
 
-The older CTAN package [sinhala](https://ctan.org/pkg/sinhala) (1996) uses Metafont fonts and the *samanala* transcription with a preprocessor. singlish is unrelated: Unicode, OpenType fonts, Helakuru-style input, no preprocessor.
+The older CTAN package [sinhala](https://ctan.org/pkg/sinhala) (1996) uses Metafont fonts and the *samanala* transcription with a preprocessor. luasinhala is unrelated: Unicode, OpenType fonts, Helakuru-style input, no preprocessor.
 
 ## Stability
 
@@ -56,7 +76,7 @@ Beta (0.x): the typing scheme may still change before 1.0, mainly to follow Hela
 
 | Option | Meaning | Default |
 | --- | --- | --- |
-| `font=` | Sinhala font for body text: a short name (below) or any font name | `noto-sans` |
+| `font=` | Sinhala font for body text: a short name (above) or any font name | `noto-sans` |
 | `headfont=` | Sinhala font for the title and all section headings | same as `font` |
 | `scale=` | Size of body Sinhala, relative (`1.1` = 10% larger) | `1` |
 | `headscale=` | The same for headings | `1` |
@@ -96,22 +116,6 @@ TeX commands, math (`$...$`, `\(...\)`, `\[...\]`, and environments such as `equ
 - If `\end{singlishtext}` is missing, conversion stops at `\end{document}` with a warning instead of converting the rest of the file.
 - `\end{singlishtext}` must appear literally in the source (not hidden inside a macro).
 
-## Fonts
-
-| Option | Font | License |
-| --- | --- | --- |
-| `font=noto-sans` (default) | Noto Sans Sinhala | OFL |
-| `font=noto-serif` | Noto Serif Sinhala | OFL |
-| `font=abhaya` | Abhaya Libre | OFL |
-| `font=yaldevi` | Yaldevi | OFL |
-| `font=gemunu` | Gemunu Libre | OFL |
-| `font=iskoola` | Iskoola Pota (Windows only) | proprietary |
-| `font={Any Font}` | any installed Sinhala font | |
-
-Each known font is already scaled to sit well beside Latin text (`scale=`). Abhaya Libre and Noto Sans Sinhala (Regular and Bold, OFL) are included in [`fonts/`](fonts/). The others are free from [Google Fonts](https://fonts.google.com/?subset=sinhala).
-
-For a known font, files next to your document are used first: with `font=abhaya`, the package looks for `AbhayaLibre-Regular.ttf` and `AbhayaLibre-Bold.ttf` in the project folder, then for an installed *Abhaya Libre*. File stems: `NotoSansSinhala`, `NotoSerifSinhala`, `AbhayaLibre`, `Yaldevi`, `GemunuLibre`.
-
 ## Typing guide (summary)
 
 | Type | Get | | Type | Get |
@@ -136,40 +140,48 @@ The full mapping is in [`doc/mapping.md`](doc/mapping.md); every rule is checked
 ## Command line
 
 ```sh
-texlua tex/singlish.lua "shrii laxkaava"     # ශ්‍රී ලංකාව
-texlua tex/singlish.lua < input.txt          # convert a file line by line
+texlua tex/luasinhala.lua "shrii laxkaava"     # ශ්‍රී ලංකාව
+texlua tex/luasinhala.lua < input.txt          # convert a file line by line
 ```
 
 Warnings about unknown letters are written to standard error with their line number, so the command line is also a quick spell check.
 
-## Installing before it is on CTAN
+## Installing before it is in your TeX distribution
 
-Copy `tex/singlish.sty` and `tex/singlish.lua` next to your `.tex` file.
+Copy `tex/luasinhala.sty` and `tex/luasinhala.lua` next to your `.tex` file.
 
-**Overleaf:** upload `singlish.sty`, `singlish.lua`, `latexmkrc` and the four `.ttf` files from `fonts/` to the project's main folder, then use `\usepackage[font=abhaya, headfont=noto-sans]{singlish}`. A ready-made project is in [`overleaf/`](overleaf/): upload its zip via *New Project → Upload Project*.
+**Overleaf:** upload `luasinhala.sty`, `luasinhala.lua`, `latexmkrc` and the four `.ttf` files from `fonts/` to the project's main folder, then use `\usepackage[font=abhaya, headfont=noto-sans]{luasinhala}`. A ready-made project is in [`overleaf/`](overleaf/) (`make overleaf` builds its zip): upload it via *New Project → Upload Project*.
+
+## Upgrading from `singlish` (0.2, 0.3)
+
+The package was called `singlish` before version 0.4. Only the package name changed:
+replace `\usepackage{singlish}` by `\usepackage{luasinhala}` and use the files
+`luasinhala.sty` and `luasinhala.lua`. All commands (`\singlish`, `singlishtext`,
+`\lat`, …) and options are unchanged.
 
 ## Development
 
 ```sh
 make test      # run the transliteration test suite
-make sample    # build doc/singlish-sample.pdf
-make doc       # build the manual, doc/singlish-doc.pdf
-make ctan      # build singlish.zip for CTAN upload
+make sample    # build doc/luasinhala-sample.pdf
+make doc       # build the manual, doc/luasinhala-doc.pdf
+make ctan      # build luasinhala-<version>.zip for CTAN upload (without fonts)
 ```
 
 When changing the mapping, add the affected words to `tests/words.tsv` first. Never change what an existing input produces in a minor release.
 
 ## Citing
 
-Using singlish needs no citation. If it helped your work, a citation is appreciated:
+Using luasinhala needs no citation. If it helped your work, a citation is appreciated:
 
 ```bibtex
-@software{singlish,
+@software{luasinhala,
   author  = {Dehiwalage Don, Dilruwan},
-  title   = {singlish: Sinhala phonetic input for {LuaLaTeX}},
-  version = {0.3.0},
+  title   = {luasinhala: Sinhala phonetic input for {LuaLaTeX}},
+  version = {0.4.0},
   year    = {2026},
-  url     = {https://github.com/Dilru1/singlish},
+  doi     = {10.5281/zenodo.24753397},
+  url     = {https://github.com/Dilru1/luasinhala},
   license = {LPPL-1.3c}
 }
 ```
@@ -182,4 +194,4 @@ See [`CHANGELOG.md`](CHANGELOG.md).
 
 ## License
 
-Copyright © 2026 Dehiwalage Don Dilruwan. Bug reports: <https://github.com/Dilru1/singlish/issues>. This work may be distributed and/or modified under the conditions of the LaTeX Project Public License version 1.3c or later. The fonts in `fonts/` are separate works distributed under the SIL Open Font License 1.1 and their license files are next to them.
+Copyright © 2026 Dehiwalage Don Dilruwan. Bug reports: <https://github.com/Dilru1/luasinhala/issues>. This work may be distributed and/or modified under the conditions of the LaTeX Project Public License version 1.3c or later. The fonts in `fonts/` (in the repository only, not in the CTAN package) are separate works distributed under the SIL Open Font License 1.1 and their license files are next to them.
