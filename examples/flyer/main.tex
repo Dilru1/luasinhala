@@ -1,0 +1,54 @@
+% =====================================================================
+%  luasinhala flyer / society notice template (A4 portrait)
+%  Compile with LuaLaTeX (on Overleaf the included latexmkrc does this).
+%  Replace everything in [square brackets].
+% =====================================================================
+\documentclass[a4paper]{article}
+
+\usepackage[margin=0pt]{geometry}
+\usepackage[font=noto-sans, headfont=noto-sans]{luasinhala}
+\usepackage{tikz}
+\pagestyle{empty}
+
+\definecolor{night}{HTML}{14122A}
+\definecolor{lsMaroon}{HTML}{8D153A}
+\definecolor{lsGold}{HTML}{E9A23B}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay]
+  % background
+  \fill[night] (current page.south west) rectangle (current page.north east);
+  % a few stars (fixed positions, so the flyer always looks the same)
+  \foreach \x/\y/\r in {2/27/0.05, 4.5/25.5/0.03, 7/28/0.04, 10/26.2/0.06,
+      13/27.6/0.03, 16/25.8/0.05, 18.5/27.2/0.04, 3/22.5/0.03, 17.5/22/0.04,
+      6/20.5/0.03, 14.5/20.8/0.05, 1.5/18/0.04, 19/17.5/0.03}
+    \fill[white] ([xshift=\x cm, yshift=\y cm]current page.south west) circle (\r);
+  % gold band at the bottom
+  \fill[lsGold] (current page.south west) rectangle ([yshift=4.2cm]current page.south east);
+
+  % society name
+  \node[text=lsGold, anchor=north, font=\Large\bfseries]
+    at ([yshift=-1.8cm]current page.north) {\singlish{[thaarakaa vidhyaa samithiya]}};
+
+  % main title
+  \node[text=white, anchor=north, font=\fontsize{64}{70}\selectfont\bfseries]
+    at ([yshift=-6.5cm]current page.north) {\singlish{thaarakaa raathriya}};
+  \node[text=white, anchor=north, font=\LARGE]
+    at ([yshift=-10.4cm]current page.north) {\singlish{ahasa dhesa balamu!}};
+
+  % details
+  \node[text=white, anchor=north, align=center, font=\Large, text width=15cm]
+    at ([yshift=-13.2cm]current page.north) {%
+    \singlish{dhureekShaya harahaa chandhrayaa, senasuru grahayaa}\\
+    \singlish{haa thaarakaa samuuha naerazbiimata ekathu venna.}\\[1.2cm]
+    {\color{lsGold}\singlish{dhinaya}:} [2027 \singlish{janavaari} 15]\\[4pt]
+    {\color{lsGold}\singlish{veelaava}:} [\singlish{pa.va.} 7.00 -- 10.00]\\[4pt]
+    {\color{lsGold}\singlish{sThaanaya}:} \singlish{[vishvavidhyaalaya kriidaa pitiya]}};
+
+  % footer on the gold band
+  \node[text=night, anchor=south, align=center, font=\large\bfseries]
+    at ([yshift=2.4cm]current page.south) {\singlish{praveesha nidhahas -- siyaludhenaatama vivRthayi}};
+  \node[text=night, anchor=south, align=center, font=\normalsize]
+    at ([yshift=1.2cm]current page.south) {\singlish{vaedi visthara sazdahaa}: [07X XXX XXXX] \quad [email]};
+\end{tikzpicture}
+\end{document}

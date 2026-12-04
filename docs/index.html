@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>luasinhala</title>
+<meta name="description" content="luasinhala: write Sinhala in LaTeX the way you type it on your phone. Templates for theses, articles, slides and flyers.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday, warm and proud: a tool for Sri Lankan students and teachers
+   IDEA a typesetter's proof: what you type on one side, the printed Sinhala on the other
+   PICTURE a live converter, Singlish in mono turning into large Sinhala letters
+   COLOUR white ground, Sri Lankan flag maroon #8D153A in a full band, gold #E9A23B accent
+   TYPE IBM Plex Sans + IBM Plex Mono for input, Abhaya Libre for Sinhala
+   LAYOUT title across the top of a maroon band, converter full width beneath; gallery 2x2; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16121a);--ink:light-dark(#1d1b20,#eee9ef);--soft:light-dark(#5b5560,#b4abb7);--line:light-dark(#e6e0e7,#332b38);--card:light-dark(#faf8fa,#1f1924);--maroon:#8D153A;--gold:#E9A23B;--goldink:light-dark(#8a5a12,#E9A23B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.si{font-family:"Abhaya Libre","Noto Sans Sinhala",serif}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}
+a{color:inherit}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;font-weight:500;text-decoration:none;border:1.5px solid currentColor;white-space:nowrap}
+.btn:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ hero -->
+<style>
+.hero{background:var(--maroon);color:#fff}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-bottom:clamp(28px,4vw,48px)}
+.nav img{height:44px;background:#fff;border-radius:6px;padding:4px 8px}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-left:auto}
+.nav nav a{text-decoration:none;opacity:.9;padding:8px 0}
+.nav nav a:hover{opacity:1;text-decoration:underline}
+.hero h1{font-size:clamp(34px,4.6vw,54px);max-width:18ch}
+.hero .tag{font-size:clamp(22px,2.6vw,30px);margin:10px 0 0;color:#ffe2a8}
+.hero .lead{max-width:62ch;margin:16px 0 0;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta .gold{background:var(--gold);border-color:var(--gold);color:#1d1b20}
+.proof{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);background:#fff;color:#1d1b20;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px rgba(40,0,15,.35)}
+.proof .in{padding:22px;border-right:1px solid #eadfe3;background:#fbf6f7}
+.proof label{display:block;font-size:13px;color:#6b5a60;margin-bottom:8px}
+.proof textarea{width:100%;min-height:150px;resize:vertical;border:1.5px solid #d9c9cf;border-radius:6px;padding:12px;font:16px/1.6 "IBM Plex Mono",monospace;color:#1d1b20;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:14px "IBM Plex Mono",monospace;min-height:36px;padding:0 10px;border:1px solid #d9c9cf;border-radius:18px;background:#fff;color:#5a1027;cursor:pointer}
+.chips button:hover{border-color:var(--maroon)}
+.proof .out{padding:22px 26px;display:flex;flex-direction:column}
+.proof .outtext{font-size:clamp(34px,4.4vw,56px);line-height:1.35;color:var(--maroon);font-weight:700;flex:1;overflow-wrap:anywhere;min-height:1.4em}
+.proof .tex{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid #eadfe3}
+.proof .tex code{flex:1;font-size:14px;color:#5b5560;overflow-wrap:anywhere}
+.proof .tex button{min-height:40px;padding:0 14px;border:1.5px solid var(--maroon);border-radius:6px;background:#fff;color:var(--maroon);font:500 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+.proof .warn{font-size:14px;color:#9a5b00;min-height:1.4em;margin-top:6px}
+@media(max-width:760px){.proof{grid-template-columns:minmax(0,1fr)}.proof .in{border-right:0;border-bottom:1px solid #eadfe3}.nav nav{margin-left:0}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div class="nav">
+      <img src="assets/logo.svg" alt="luasinhala">
+      <nav aria-label="Main">
+        <a href="#templates">Templates</a>
+        <a href="#start">Get started</a>
+        <a href="luasinhala-doc.pdf">Manual</a>
+        <a href="https://github.com/Dilru1/luasinhala">GitHub</a>
+      </nav>
+    </div>
+    <h1>Sinhala in LaTeX, typed the way you type it on your phone</h1>
+    <p class="tag si">ඔබ දුරකථනයේ සිංහල ලියන ආකාරයටම LaTeX තුළ සිංහල ලියන්න.</p>
+    <p class="lead">luasinhala turns Helakuru-style Singlish into proper Sinhala Unicode inside LuaLaTeX, with correct conjuncts, yansaya, rakaransaya and repaya. Equations, references and English words stay as they are.</p>
+    <div class="cta">
+      <a class="btn gold" href="#templates">Browse templates</a>
+      <a class="btn" href="#start">Get started</a>
+    </div>
+
+    <div class="proof">
+      <div class="in">
+        <label for="sg">Type Singlish</label>
+        <textarea id="sg" spellcheck="false" autocomplete="off">shrii laxkaava</textarea>
+        <div class="chips" aria-label="Examples">
+          <button type="button" data-v="vishva vidhyaava">vishva vidhyaava</button>
+          <button type="button" data-v="raathrii ahasa dhesa balamu">raathrii ahasa…</button>
+          <button type="button" data-v="prashnaya">prashnaya</button>
+          <button type="button" data-v="Dhar^maya">Dhar^maya</button>
+          <button type="button" data-v="aayuboovan!">aayuboovan!</button>
+        </div>
+      </div>
+      <div class="out">
+        <label>Printed Sinhala <span class="si">· මුද්‍රිත සිංහල</span></label>
+        <div class="outtext si" id="out" aria-live="polite"></div>
+        <div class="warn" id="warn"></div>
+        <div class="tex">
+          <code id="tex"></code>
+          <button type="button" id="copy">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================================================= templates -->
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:28px}
+.head p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.head .si{font-size:22px;color:var(--maroon)}
+:root[data-theme=dark] .head .si{color:#f0a0b6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .head .si{color:#f0a0b6}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.card .shot{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;align-self:start}
+.card .shot img{display:block;width:100%;height:auto}
+.card h3{font-size:22px}
+.card .sname{font-size:22px;color:var(--soft);margin:2px 0 8px}
+.card p{margin:0 0 12px;font-size:15px}
+.card .meta{font-size:13px;color:var(--soft);margin-bottom:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{min-height:40px;padding:0 12px;font-size:14px}
+.acts .ol{background:#138a36;border-color:#138a36;color:#fff}
+.note{margin-top:20px;font-size:14px;color:var(--soft)}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.card{grid-template-columns:minmax(0,1fr)}.card .shot{max-width:260px}}
+</style>
+<section class="band" id="templates">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Templates</h2>
+        <div class="si">සකස් කළ ආකෘති</div>
+        <p>Ready-made documents for Sri Lankan universities and schools. Open one in Overleaf, replace the text in [square brackets], and compile.</p>
+      </div>
+    </div>
+    <div class="grid" id="cards"></div>
+    <p class="note">Templates show placeholders for university names and crests. Add your university's official crest only if you are allowed to use it, and check its thesis guidelines for margins and spacing. Sample paragraphs use Sinhala dummy text from <code>\silipsum</code>.</p>
+  </div>
+</section>
+
+<!-- ===================================================== get started -->
+<style>
+.alt{background:light-dark(#fbf3f5,#1d1620)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.step{border-top:4px solid var(--maroon);padding-top:16px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step .si{font-size:19px;color:var(--soft);display:block;margin-bottom:8px}
+.step p{margin:0 0 10px;font-size:15px}
+pre{background:light-dark(#fff,#120e15);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:13.5px;line-height:1.55;overflow-x:auto;margin:0}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="start">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Get started</h2>
+        <div class="si">ආරම්භ කරන්න</div>
+        <p>luasinhala needs LuaLaTeX and a Sinhala OpenType font. Fonts are free from Google Fonts; the templates include Abhaya Libre and Noto Sans Sinhala.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>On Overleaf</h3>
+        <span class="si">Overleaf හි</span>
+        <p>Click <strong>Open in Overleaf</strong> on a template above. The project already contains the package, the fonts and a <code>latexmkrc</code> that selects LuaLaTeX.</p>
+      </div>
+      <div class="step">
+        <h3>On your computer</h3>
+        <span class="si">ඔබේ පරිගණකයේ</span>
+        <p>With TeX Live 2022 or newer, install the package and a font:</p>
+        <pre>tlmgr install luasinhala
+# Debian / Ubuntu font:
+sudo apt install fonts-noto-core</pre>
+      </div>
+      <div class="step">
+        <h3>Write</h3>
+        <span class="si">ලියන්න</span>
+        <pre>\usepackage[font=abhaya]{luasinhala}
+...
+\singlish{shrii laxkaava}
+\begin{singlishtext}
+mema kotasa sixhalen ya.
+\end{singlishtext}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ manual and cite -->
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.two h3{font-size:22px;margin-bottom:10px}
+.two p{margin:0 0 14px}
+.copyrow{display:flex;justify-content:flex-end;margin-bottom:8px}
+.copyrow button{min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:500 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h3>Manual and typing guide</h3>
+      <p>The manual covers every option and command, the full Singlish typing tables, fonts, error messages and a short history of Sinhala in TeX.</p>
+      <div class="acts">
+        <a class="btn" href="luasinhala-doc.pdf">Manual (PDF)</a>
+        <a class="btn" href="https://github.com/Dilru1/luasinhala/blob/main/doc/mapping.md">Typing rules</a>
+        <a class="btn" href="https://github.com/Dilru1/luasinhala/issues">Report a problem</a>
+      </div>
+    </div>
+    <div>
+      <h3>Citing</h3>
+      <p>No citation is required. If luasinhala helped your work, a citation is appreciated:</p>
+      <div class="copyrow"><button type="button" id="copybib">Copy BibTeX</button></div>
+      <pre id="bib">@software{luasinhala,
+  author  = {Dehiwalage Don, Dilruwan},
+  title   = {luasinhala: Sinhala phonetic input for {LuaLaTeX}},
+  year    = {2026},
+  doi     = {10.5281/zenodo.24753397},
+  url     = {https://github.com/Dilru1/luasinhala}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== footer -->
+<style>
+footer{background:#1d1b20;color:#e9e3ea;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:#ffd58a}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div>© 2026 Dehiwalage Don Dilruwan · LaTeX Project Public License 1.3c<br><span class="si">නිදහස් හා විවෘත මෘදුකාංග</span> · free and open software</div>
+    <div class="links">
+      <a href="https://github.com/Dilru1/luasinhala">GitHub</a>
+      <a href="https://ctan.org/pkg/luasinhala">CTAN</a>
+      <a href="https://doi.org/10.5281/zenodo.24753397">DOI</a>
+      <a href="https://orcid.org/0009-0005-7047-365X">ORCID</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // ---------------------------------------------------------- template cards
+  const site = "https://dilru1.github.io/luasinhala/";
+  const overleaf = t => "https://www.overleaf.com/docs?engine=lualatex&snip_uri=" + encodeURIComponent(site + "templates/" + t + ".zip");
+  const T = [
+    {id: "thesis", en: "Thesis / dissertation", si: "නිබන්ධනය", img: "thesis",
+     d: "Sinhala-medium thesis with title page, declaration, supervisor certificate, acknowledgements, Sinhala and English abstracts, five chapters, references and an appendix.",
+     m: "report class · A4, 12 pt, 1.5 spacing · multi-file"},
+    {id: "article", en: "Research article", si: "පර්යේෂණ ලිපිය", img: "article",
+     d: "A short paper with Sinhala title and abstract, equations, a results table and references. Also suits reports and assignments.",
+     m: "article class · A4, 11 pt"},
+    {id: "beamer", en: "Presentation", si: "ඉදිරිපත් කිරීම", img: "beamer",
+     d: "Beamer slides in maroon and gold: title slide, contents, bullet points, two columns with blocks and equations.",
+     m: "beamer · 16:9"},
+    {id: "flyer", en: "Flyer / society notice", si: "දැන්වීම", img: "flyer",
+     d: "An A4 poster for an astronomy society star night, with date, time and venue. Change the colours and text for any event.",
+     m: "article + TikZ · A4 portrait"}
+  ];
+  document.getElementById("cards").innerHTML = T.map(t => `
+    <article class="card">
+      <div class="shot"><img src="previews/${t.img}.png" alt="${t.en} template preview" loading="lazy"></div>
+      <div>
+        <h3>${t.en}</h3>
+        <div class="sname si">${t.si}</div>
+        <p>${t.d}</p>
+        <div class="meta">${t.m}</div>
+        <div class="acts">
+          <a class="btn ol" href="${overleaf(t.id)}">Open in Overleaf</a>
+          <a class="btn" href="pdf/${t.id}.pdf">PDF</a>
+          <a class="btn" href="templates/${t.id}.zip">Source (.zip)</a>
+        </div>
+      </div>
+    </article>`).join("");
+
+  // ------------------------------------------- Singlish converter (as in luasinhala.lua)
+  const HAL = "්", ZWJ = "‍", YA = "ය", RA = "ර";
+  const V = {a:["අ",""],aa:["ආ","ා"],ae:["ඇ","ැ"],A:["ඇ","ැ"],aee:["ඈ","ෑ"],AA:["ඈ","ෑ"],
+    i:["ඉ","ි"],ii:["ඊ","ී"],u:["උ","ු"],uu:["ඌ","ූ"],e:["එ","ෙ"],ee:["ඒ","ේ"],ai:["ඓ","ෛ"],
+    o:["ඔ","ො"],oo:["ඕ","ෝ"],au:["ඖ","ෞ"],R:["ඍ","ෘ"],RR:["ඎ","ෲ"]};
+  const C = {k:"ක",K:"ඛ",kh:"ඛ",g:"ග",G:"ඝ",gh:"ඝ",Ng:"ඞ",zg:"ඟ",ch:"ච",C:"ඡ",chh:"ඡ",j:"ජ",
+    J:"ඣ",jh:"ඣ",Ny:"ඤ",GN:"ඥ",zj:"ඦ",t:"ට",T:"ඨ",d:"ඩ",D:"ඪ",N:"ණ",zD:"ඬ",th:"ත",Th:"ථ",
+    dh:"ද",Dh:"ධ",n:"න",zd:"ඳ",p:"ප",P:"ඵ",ph:"ඵ",b:"බ",B:"භ",bh:"භ",m:"ම",zb:"ඹ",y:"ය",
+    r:"ර",l:"ල",L:"ළ",v:"ව",w:"ව",sh:"ශ",S:"ෂ",Sh:"ෂ",s:"ස",h:"හ",f:"ෆ"};
+  const SG = {x:"ං", H:"ඃ"};
+  const longest = (tbl, s, i) => { for (let n = 3; n > 0; n--) { const k = s.substr(i, n); if (k.length === n && tbl[k]) return k; } return null; };
+  function convert(s) {
+    const out = [], unknown = new Set(); let pending = null, i = 0;
+    const flush = () => { if (pending) { out.push(pending + HAL); pending = null; } };
+    while (i < s.length) {
+      const c = s[i];
+      if (c === "|") { flush(); i++; continue; }
+      if (c === "^") {
+        if (pending && longest(C, s, i + 1)) { out.push(pending + HAL + ZWJ); pending = null; } else flush();
+        i++; continue;
+      }
+      const ck = longest(C, s, i), vk = longest(V, s, i);
+      if (ck) {
+        const cons = C[ck];
+        if (pending) out.push(pending + HAL + (((cons === YA || cons === RA) && pending !== RA) ? ZWJ : ""));
+        pending = cons; i += ck.length;
+      } else if (vk) {
+        if (pending) { out.push(pending + V[vk][1]); pending = null; } else out.push(V[vk][0]);
+        i += vk.length;
+      } else if (SG[c]) {
+        if (pending) { out.push(pending); pending = null; }
+        out.push(SG[c]); i++;
+      } else {
+        if (/[A-Za-z]/.test(c)) unknown.add(c);
+        flush(); out.push(c); i++;
+      }
+    }
+    flush();
+    return { text: out.join(""), unknown: [...unknown] };
+  }
+
+  const inp = document.getElementById("sg"), outEl = document.getElementById("out"),
+        texEl = document.getElementById("tex"), warnEl = document.getElementById("warn");
+  function update() {
+    const r = convert(inp.value);
+    outEl.textContent = r.text;
+    texEl.textContent = "\\singlish{" + inp.value + "}";
+    warnEl.textContent = r.unknown.length ? "No Sinhala letter for: " + r.unknown.join(", ") + " (use \\lat{...} for English words)" : "";
+  }
+  inp.addEventListener("input", update);
+  document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => { inp.value = b.dataset.v; update(); inp.focus(); }));
+  const copyText = (btn, text) => {
+    navigator.clipboard.writeText(text).then(() => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = btn.dataset.label, 1500); })
+      .catch(() => { btn.textContent = "Select and copy"; });
+  };
+  const cb = document.getElementById("copy"); cb.dataset.label = "Copy";
+  cb.addEventListener("click", () => copyText(cb, texEl.textContent));
+  const bb = document.getElementById("copybib"); bb.dataset.label = "Copy BibTeX";
+  bb.addEventListener("click", () => copyText(bb, document.getElementById("bib").textContent));
+  update();
+}
+</script>
+</body>
+</html>

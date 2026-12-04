@@ -1,0 +1,83 @@
+% =====================================================================
+%  luasinhala Beamer presentation template
+%  Compile with LuaLaTeX (on Overleaf the included latexmkrc does this).
+%  Replace everything in [square brackets].
+% =====================================================================
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[font=noto-sans, headfont=noto-sans]{luasinhala}
+\usepackage{amsmath}
+
+% colours of the luasinhala logo: maroon and gold
+\definecolor{lsMaroon}{HTML}{8D153A}
+\definecolor{lsGold}{HTML}{E9A23B}
+\usetheme{default}
+\setbeamercolor{structure}{fg=lsMaroon}
+\setbeamercolor{frametitle}{fg=white, bg=lsMaroon}
+\setbeamercolor{title}{fg=lsMaroon}
+\setbeamercolor{block title}{fg=white, bg=lsMaroon}
+\setbeamercolor{block body}{bg=lsGold!15}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth, ht=2.4em, dp=0.9em, leftskip=1em]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \hfill\usebeamercolor[fg]{structure}\scriptsize\insertframenumber\hspace{1em}\vspace{0.6em}}
+
+\title{\singlish{raathriyata azduru aeyi?}}
+\subtitle{Olbers' paradox and the age of the Universe}
+\author{\singlish{[kathR nama]}}
+\institute{\singlish{[aayathanaya]}}
+\date{\singlish{[dhinaya]}}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{\singlish{patuna}}
+  \tableofcontents
+\end{frame}
+
+\section{\singlish{prashnaya}}
+
+\begin{frame}{\singlish{prashnaya}}
+  % Inside frames use \singlish{...}: beamer reads a whole frame before
+  % typesetting it, so a singlishtext environment only works in a
+  % [fragile] frame.
+  \begin{itemize}
+    \item \singlish{vishvaya anantha haa sadhaakaalika nam, saeema dhRShti
+      reekhaavakma thaarakaavaka avasan viya yuthuya.}
+    \item \singlish{ebaevin raathri ahasa suuryayaa tharam dhiipthimath viya yuthuya.}
+    \item \singlish{namuth raathri ahasa \textbf{azduruya}!}
+  \end{itemize}
+\end{frame}
+
+\section{\singlish{piLithura}}
+
+\begin{frame}{\singlish{piLithura}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\singlish{siimitha vayasa}}
+        \singlish{aalookayata apa vetha paemiNiimata kaalaya thibuu thaarakaa
+        valin pamaNak aalookaya laebee.}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\singlish{prasaaraNaya}}
+        \singlish{dhura prabhava valin ena aalookaya dhigu vii shakthiya adu vee:}
+        \[ 1 + z = \frac{\lambda_{\mathrm{obs}}}{\lambda_{\mathrm{emit}}} \]
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \centering\Huge\singlish{sthuthiyi!}\par\bigskip
+  \large\singlish{prashna?}
+\end{frame}
+
+\end{document}

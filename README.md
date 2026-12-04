@@ -22,6 +22,8 @@ Version 0.4.0 (2026-12-04) · LPPL 1.3c · **the mapping may still change**
 
 The full manual is [`doc/luasinhala-doc.pdf`](doc/luasinhala-doc.pdf). Requires LuaLaTeX and LaTeX 2022-11-01 or newer.
 
+**Website and templates:** <https://dilru1.github.io/luasinhala/> — thesis, article, Beamer and flyer templates, each with an *Open in Overleaf* button (sources in [`examples/`](examples/)).
+
 Write `\singlish{mama}` in LaTeX source and get **මම** in the PDF (just like typing with Helakuru). The package converts Helakuru-style romanised input to Sinhala Unicode and typesets it with a proper OpenType Sinhala font.
 
 ```latex
@@ -166,6 +168,8 @@ make test      # run the transliteration test suite
 make sample    # build doc/luasinhala-sample.pdf
 make doc       # build the manual, doc/luasinhala-doc.pdf
 make ctan      # build luasinhala-<version>.zip for CTAN upload (without fonts)
+make templates # Overleaf zips of the templates in docs/templates/
+make site      # templates + PDFs, previews and manual for the website (docs/)
 ```
 
 When changing the mapping, add the affected words to `tests/words.tsv` first. Never change what an existing input produces in a minor release.

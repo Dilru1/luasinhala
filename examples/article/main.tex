@@ -1,0 +1,81 @@
+% =====================================================================
+%  luasinhala article / research report template
+%  Compile with LuaLaTeX (on Overleaf the included latexmkrc does this).
+%  Replace everything in [square brackets].
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[font=abhaya, headfont=noto-sans, sinhalanames]{luasinhala}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand\term[2]{\textbf{#2} (\lat{#1})}
+\singlishprotect{term}{1}
+
+\title{\singlish{shrii laxkaavee raathri ahasee aalooka dhuuShaNaya}\\[4pt]
+  \large Light Pollution in the Night Sky of Sri Lanka}
+\author{\singlish{[kathR nama]}\\[2pt]
+  \small \singlish{[aayathanaya]}, \texttt{[email]}}
+\date{\singlish{[dhinaya]}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\begin{singlishtext}
+naagarika aalookaya nisaa raathri ahasee dhiipthiya vaedi vana bava dhanimu.
+mema lipiyee dhii shrii laxkaavee sThaana dhahayaka ahasee dhiipthiya maeniimen
+\term{light pollution}{aalooka dhuuShaNaya} thakseeru karanu laebee.
+\end{singlishtext}
+\end{abstract}
+
+\section{\singlish{haezdinviima}}
+
+\begin{singlishtext}
+ahasee dhiipthiya saamaanyayen \term{magnitude per square arcsecond}{maanaya}
+eekakayen maenee. vasthuvaka dhiipthiya $F$ nam, ehi maanaya
+\end{singlishtext}
+\begin{equation}
+  m = -2.5\log_{10}\left(\frac{F}{F_0}\right)
+\end{equation}
+\begin{singlishtext}
+lesa arTha dhaekvee~\cite{falchi2016}.
+\end{singlishtext}
+
+\silipsum[1]
+
+\section{\singlish{kramaveedhaya}}
+
+\silipsum[2]
+
+\section{\singlish{prathiPala}}
+
+\begin{table}[ht]
+  \centering
+  \caption{\singlish{sThaana anuva ahasee dhiipthiya.}}
+  \begin{tabular}{lc}
+    \toprule
+    \singlish{sThaanaya} & \singlish{dhiipthiya} (mag/arcsec$^2$) \\
+    \midrule
+    \singlish{koLazba} & [00.0] \\
+    \singlish{mahanuvara} & [00.0] \\
+    \singlish{haputhaLee} & [00.0] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\silipsum[3]
+
+\section{\singlish{nigamanaya}}
+
+\silipsum[4]
+
+\begin{thebibliography}{9}
+\bibitem{falchi2016} F. Falchi et al., ``The new world atlas of artificial
+  night sky brightness'', \emph{Science Advances} 2, e1600377 (2016).
+\end{thebibliography}
+
+\end{document}

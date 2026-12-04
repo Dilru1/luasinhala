@@ -15,6 +15,9 @@
 - Messages now read "Package luasinhala Warning/Error".
 - Repository moved to https://github.com/Dilru1/luasinhala (the old
   address redirects).
+- Templates in `examples/` (thesis, article, Beamer slides, flyer) and a
+  website in `docs/` for GitHub Pages, with Overleaf-ready zips
+  (`make templates`, `make site`).
 
 ## 0.3.0 (2026-12-02)
 

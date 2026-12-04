@@ -5,7 +5,7 @@ export LUAINPUTS := $(CURDIR)/tex:
 # the fonts are NOT part of the CTAN package)
 export OSFONTDIR := $(CURDIR)/fonts
 
-.PHONY: test sample doc logo ctan overleaf clean
+.PHONY: test sample doc logo ctan overleaf templates site clean
 
 test:
 	texlua tests/run.lua
@@ -42,5 +42,37 @@ ctan: test sample doc
 	cd build && zip -qr ../luasinhala-$(VERSION).zip luasinhala
 	@echo "built luasinhala-$(VERSION).zip"
 
+# ---------------------------------------------------------------- website
+TEMPLATES := thesis article beamer flyer
+
+# Overleaf-ready zips of the templates (package files and fonts included)
+templates:
+	rm -rf build/templates && mkdir -p build/templates docs/templates
+	for t in $(TEMPLATES); do \
+	  mkdir -p build/templates/$$t && cp -r examples/$$t/. build/templates/$$t/ && \
+	  cp tex/luasinhala.sty tex/luasinhala.lua fonts/* build/templates/$$t/ && \
+	  (cd build/templates/$$t && rm -f *.aux *.log *.out *.toc *.nav *.snm *.pdf && \
+	   rm -f ../../../docs/templates/$$t.zip && zip -qr ../../../docs/templates/$$t.zip .); \
+	done
+	@echo "built docs/templates/*.zip"
+
+# PDFs and preview images of the templates, plus the manual, for GitHub Pages
+site: templates doc
+	for t in $(TEMPLATES); do \
+	  (cd examples/$$t && lualatex -interaction=nonstopmode main.tex >/dev/null && \
+	   lualatex -interaction=nonstopmode main.tex >/dev/null) && \
+	  cp examples/$$t/main.pdf docs/pdf/$$t.pdf; \
+	done
+	pdftoppm -png -singlefile -f 1 -l 1 -scale-to-x 560 -scale-to-y -1 docs/pdf/thesis.pdf  docs/previews/thesis
+	pdftoppm -png -singlefile -f 9 -l 9 -scale-to-x 560 -scale-to-y -1 docs/pdf/thesis.pdf  docs/previews/thesis-chapter
+	pdftoppm -png -singlefile -f 1 -l 1 -scale-to-x 560 -scale-to-y -1 docs/pdf/article.pdf docs/previews/article
+	pdftoppm -png -singlefile -f 4 -l 4 -scale-to-x 720 -scale-to-y -1 docs/pdf/beamer.pdf  docs/previews/beamer
+	pdftoppm -png -singlefile -f 1 -l 1 -scale-to-x 560 -scale-to-y -1 docs/pdf/flyer.pdf   docs/previews/flyer
+	cp doc/luasinhala-doc.pdf docs/luasinhala-doc.pdf
+	cp logo/luasinhala-logo.svg docs/assets/logo.svg
+	cp logo/luasinhala-logo-dark.svg docs/assets/logo-dark.svg
+	@echo "website files updated in docs/"
+
 clean:
 	rm -rf build luasinhala-*.zip doc/*.aux doc/*.log doc/*.out doc/*.toc
+	for t in $(TEMPLATES); do rm -f examples/$$t/*.aux examples/$$t/*.log examples/$$t/*.out examples/$$t/*.toc examples/$$t/*.lof examples/$$t/*.lot examples/$$t/*.nav examples/$$t/*.snm examples/$$t/main.pdf; done
