@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>luasinhala</title>
-<meta name="description" content="luasinhala: write Sinhala in LaTeX the way you type it on your phone. Templates for theses, articles, slides and flyers.">
+<meta name="description" content="luasinhala: write Sinhala in LaTeX the way you type it on your phone. Templates for theses, articles, slides, exam papers and flyers.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&display=swap">
@@ -251,17 +251,20 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
   const overleaf = t => "https://www.overleaf.com/docs?engine=lualatex&snip_uri=" + encodeURIComponent(site + "templates/" + t + ".zip");
   const T = [
     {id: "thesis", en: "Thesis / dissertation", si: "නිබන්ධනය", img: "thesis",
-     d: "Sinhala-medium thesis with title page, declaration, supervisor certificate, acknowledgements, Sinhala and English abstracts, five chapters, references and an appendix.",
+     d: "Sinhala-medium humanities thesis (a sociolinguistic study of diglossia) with title page, declaration, supervisor certificate, Sinhala and English abstracts, five chapters, interlinear glosses, tables, references and an appendix.",
      m: "report class · A4, 12 pt, 1.5 spacing · multi-file"},
     {id: "article", en: "Research article", si: "පර්යේෂණ ලිපිය", img: "article",
-     d: "A short paper with Sinhala title and abstract, equations, a results table and references. Also suits reports and assignments.",
+     d: "A humanities paper on Sinhala–English code-mixing: Sinhala title and abstract, two authors, footnotes, a results table and references. Also suits reports and assignments.",
      m: "article class · A4, 11 pt"},
     {id: "beamer", en: "Presentation", si: "ඉදිරිපත් කිරීම", img: "beamer",
-     d: "Beamer slides in maroon and gold: title slide, contents, bullet points, two columns with blocks and equations.",
-     m: "beamer · 16:9"},
+     d: "A scientific cosmology talk on a dark night-sky theme: 17 slides from the scales of the Universe to its future, with figures, the Friedmann equation, BBN, the CMB, the 21-cm signal and a summary timeline.",
+     m: "beamer · 16:9 · 15 figures"},
+    {id: "alphysics", en: "A/L physics model paper", si: "උසස් පෙළ ප්‍රශ්න පත්‍රය", img: "alphysics",
+     d: "A G.C.E. (A/L)-style multiple-choice model paper for teachers: framed pages, subject and code boxes, instructions, and ten sample questions with equations, a circuit and a projectile diagram.",
+     m: "article + TikZ/circuitikz · A4"},
     {id: "flyer", en: "Flyer / society notice", si: "දැන්වීම", img: "flyer",
-     d: "An A4 poster for an astronomy society star night, with date, time and venue. Change the colours and text for any event.",
-     m: "article + TikZ · A4 portrait"}
+     d: "An A4 poster for an astronomy society star night: the Milky Way over Sigiriya, the programme, and the story of the Universe in four tiles (CMB, cosmic web, first galaxies, reionisation).",
+     m: "article + TikZ · A4 portrait · artwork made by make_art.py"}
   ];
   document.getElementById("cards").innerHTML = T.map(t => `
     <article class="card">

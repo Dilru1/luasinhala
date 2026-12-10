@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1 (2026-12-10)
+
+- `\silipsum` now prints real Sinhala words (from the author's own prose,
+  shuffled into new sentences) instead of syllable pseudo-words. The 50
+  paragraphs are in the new file `luasinhala-lipsum.lua`.
+- New templates: an A/L physics model paper, a cosmology Beamer talk with
+  figures and equations, and humanities versions of the thesis and article.
+- The CTAN zip no longer contains the old `singlish` logo files.
+
 ## 0.4.0 (2026-12-04)
 
 - The package is renamed from `singlish` to **`luasinhala`**, following the
@@ -15,7 +24,8 @@
 - Messages now read "Package luasinhala Warning/Error".
 - Repository moved to https://github.com/Dilru1/luasinhala (the old
   address redirects).
-- Templates in `examples/` (thesis, article, Beamer slides, flyer) and a
+- Templates in `examples/` (humanities thesis and article, a cosmology
+  Beamer talk, an A/L physics model paper, a flyer) and a
   website in `docs/` for GitHub Pages, with Overleaf-ready zips
   (`make templates`, `make site`).
 

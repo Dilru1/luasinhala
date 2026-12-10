@@ -1,83 +1,374 @@
 % =====================================================================
-%  luasinhala Beamer presentation template
+%  luasinhala Beamer presentation template: a scientific talk
+%  (cosmology: the story of the Universe, with figures and equations)
 %  Compile with LuaLaTeX (on Overleaf the included latexmkrc does this).
-%  Replace everything in [square brackets].
+%  Replace the dummy name (John Doe) and everything in [square brackets].
+%
+%  Inside frames use \singlish{...}: beamer reads a whole frame before
+%  typesetting it, so a singlishtext environment only works in a
+%  [fragile] frame.
 % =====================================================================
-\documentclass[aspectratio=169]{beamer}
+\documentclass[aspectratio=169,11pt]{beamer}
 
 \usepackage[font=noto-sans, headfont=noto-sans]{luasinhala}
-\usepackage{amsmath}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\graphicspath{{fig/}}
 
-% colours of the luasinhala logo: maroon and gold
+% ------------------------------------------------------------ dark theme
+% the figures have a dark night-sky background, so the slides do too
+\definecolor{night}{HTML}{06061A}
+\definecolor{ink}{HTML}{E8E4F2}
+\definecolor{lsGold}{HTML}{F2B84B}
 \definecolor{lsMaroon}{HTML}{8D153A}
-\definecolor{lsGold}{HTML}{E9A23B}
+\definecolor{sky}{HTML}{7FB8E6}
 \usetheme{default}
-\setbeamercolor{structure}{fg=lsMaroon}
-\setbeamercolor{frametitle}{fg=white, bg=lsMaroon}
-\setbeamercolor{title}{fg=lsMaroon}
-\setbeamercolor{block title}{fg=white, bg=lsMaroon}
-\setbeamercolor{block body}{bg=lsGold!15}
+\setbeamercolor{background canvas}{bg=night}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=lsGold}
+\setbeamercolor{frametitle}{fg=lsGold}
+\setbeamercolor{title}{fg=lsGold}
+\setbeamercolor{subtitle}{fg=sky}
+\setbeamercolor{block title}{fg=night, bg=lsGold}
+\setbeamercolor{block body}{fg=ink, bg=white!8!night}
+\setbeamercolor{alerted text}{fg=sky}
+\setbeamercolor{section in toc}{fg=ink}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\color{lsGold}\textbullet}
 \setbeamertemplate{frametitle}{%
-  \nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth, ht=2.4em, dp=0.9em, leftskip=1em]{frametitle}%
-    \usebeamerfont{frametitle}\insertframetitle
-  \end{beamercolorbox}}
+  \vspace{0.6em}\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+  \insertframetitle\par\vspace{2pt}{\color{lsMaroon}\rule{3.2cm}{2pt}}}
 \setbeamertemplate{footline}{%
-  \hfill\usebeamercolor[fg]{structure}\scriptsize\insertframenumber\hspace{1em}\vspace{0.6em}}
+  \hspace{1em}{\color{ink!50}\tiny\insertshortauthor\ \ |\ \ \insertshorttitle}%
+  \hfill{\color{lsGold}\scriptsize\insertframenumber}\hspace{1em}\vspace{0.6em}}
 
-\title{\singlish{raathriyata azduru aeyi?}}
-\subtitle{Olbers' paradox and the age of the Universe}
-\author{\singlish{[kathR nama]}}
+% an image filling a column, with a small caption
+\newcommand\figcol[2]{\centering\includegraphics[width=\linewidth]{#1}\par
+  \vspace{2pt}{\scriptsize\color{ink!70}#2\par}}
+
+\title{\singlish{vishvayee kathaava}}
+\subtitle{\singlish{mahaa pipiruma sita adha dhakvaa: varSha biliyana 13.8 ka gamanak}}
+\author[John Doe]{\singlish{joon doo} (John Doe)}
 \institute{\singlish{[aayathanaya]}}
 \date{\singlish{[dhinaya]}}
 
 \begin{document}
 
-\begin{frame}
-  \titlepage
+% ----------------------------------------------------------------- title
+\begin{frame}[plain]
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \usebeamerfont{title}{\Huge\bfseries\color{lsGold}\inserttitle\par}
+      \vspace{0.4em}{\large\color{sky}\insertsubtitle\par}
+      \vspace{1.6em}{\color{lsMaroon}\rule{4cm}{2pt}}\par\vspace{1em}
+      \insertauthor\par\vspace{2pt}{\small\insertinstitute\par\insertdate}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \includegraphics[width=\linewidth]{s00-scales}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 \begin{frame}{\singlish{patuna}}
-  \tableofcontents
-\end{frame}
-
-\section{\singlish{prashnaya}}
-
-\begin{frame}{\singlish{prashnaya}}
-  % Inside frames use \singlish{...}: beamer reads a whole frame before
-  % typesetting it, so a singlishtext environment only works in a
-  % [fragile] frame.
-  \begin{itemize}
-    \item \singlish{vishvaya anantha haa sadhaakaalika nam, saeema dhRShti
-      reekhaavakma thaarakaavaka avasan viya yuthuya.}
-    \item \singlish{ebaevin raathri ahasa suuryayaa tharam dhiipthimath viya yuthuya.}
-    \item \singlish{namuth raathri ahasa \textbf{azduruya}!}
-  \end{itemize}
-\end{frame}
-
-\section{\singlish{piLithura}}
-
-\begin{frame}{\singlish{piLithura}}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{\singlish{siimitha vayasa}}
-        \singlish{aalookayata apa vetha paemiNiimata kaalaya thibuu thaarakaa
-        valin pamaNak aalookaya laebee.}
-      \end{block}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \tableofcontents
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{block}{\singlish{prasaaraNaya}}
-        \singlish{dhura prabhava valin ena aalookaya dhigu vii shakthiya adu vee:}
-        \[ 1 + z = \frac{\lambda_{\mathrm{obs}}}{\lambda_{\mathrm{emit}}} \]
+    \begin{column}{0.45\textwidth}
+      \figcol{s11-expansion}{\singlish{prasaaraNaya vana vishvaya}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================================================== 1. the big picture
+\section{\singlish{vishaala chithraya}}
+
+\begin{frame}{\singlish{vishvayee parimaaNa}}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \figcol{s00-scales}{\singlish{pRthiviya} $\to$ \singlish{saura maNdalaya}
+        $\to$ \singlish{kSiirapaThaya} $\to$ \singlish{vishva jaalaya}}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        \singlish{vasthuva} & \singlish{parimaaNaya} \\
+        \midrule
+        \singlish{pRthiviya} & $1.3\times10^{7}$~m \\
+        \singlish{saura maNdalaya} & $\sim 10^{13}$~m \\
+        \singlish{kSiirapaThaya} & $\sim 10^{21}$~m ($10^{5}$~ly) \\
+        \singlish{niriikSaNaya kaLa haeki vishvaya} & $8.8\times10^{26}$~m \\
+        \bottomrule
+      \end{tabular}
+      \vspace{1em}
+      \begin{block}{\singlish{aalooka varShaya}}
+        \[ 1~\mathrm{ly} = c \times 1~\mathrm{yr} \approx 9.46\times10^{15}~\mathrm{m} \]
       \end{block}
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}
-  \centering\Huge\singlish{sthuthiyi!}\par\bigskip
-  \large\singlish{prashna?}
+\begin{frame}{\singlish{prasaaraNaya vana vishvaya}}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{\lat{Hubble--Lema\^itre} \singlish{niyamaya}}
+        \[ v = H_0\, d, \qquad H_0 \approx 70~\mathrm{km\,s^{-1}\,Mpc^{-1}} \]
+      \end{block}
+      \begin{block}{\singlish{rathu vichalanaya}}
+        \[ 1 + z = \frac{\lambda_{\mathrm{obs}}}{\lambda_{\mathrm{emit}}}
+                 = \frac{a(t_0)}{a(t)} \]
+      \end{block}
+      \small\singlish{mehi $a(t)$ yanu \textbf{parimaaNa saaDhakayayi};
+      adha dhina $a(t_0) = 1$ vee.}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \figcol{s11-expansion}{\singlish{avakaashaya prasaaraNaya vana vita
+        mandhaakiNi athara dhura vaedi vee}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\lat{Friedmann} \singlish{samiikaraNaya}}
+  \begin{block}{\singlish{vishvayee prasaaraNa veegaya}}
+    \[ H^2 \equiv \left(\frac{\dot a}{a}\right)^{2}
+       = \frac{8\pi G}{3}\,\rho \;-\; \frac{k c^2}{a^2} \;+\; \frac{\Lambda c^2}{3} \]
+  \end{block}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \singlish{ghanathva paraamithi}:
+      \[ \Omega_i = \frac{\rho_i}{\rho_c}, \qquad
+         \rho_c = \frac{3H_0^2}{8\pi G} \]
+      \[ \Omega_r + \Omega_m + \Omega_\Lambda + \Omega_k = 1 \]
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \singlish{prasaaraNaya samaga ghanathvaya}:\\[4pt]
+      \begin{tabular}{@{}lc@{}}
+        \toprule
+        \singlish{vikiraNaya} & $\rho_r \propto a^{-4}$ \\
+        \singlish{padhaarThaya} & $\rho_m \propto a^{-3}$ \\
+        \singlish{azduru shakthiya} & $\rho_\Lambda = $ \singlish{niyatha} \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================================================== 2. the hot start
+\section{\singlish{uNusum aarambhaya}}
+
+\begin{frame}{\singlish{udhdhiipanaya} (\lat{inflation})}
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \figcol{s01-inflation}{\singlish{kvaantam uchchaavachana vishaala parimaaNa dhakvaa
+        dhigu vee}}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \singlish{thathpara} $10^{-36}$ \singlish{sita} $10^{-32}$
+      \singlish{dhakvaa vishvaya ghaathiiya lesa prasaaraNaya viya}:
+      \[ a(t) \propto e^{H t}, \qquad N = \ln\frac{a_{\mathrm{end}}}{a_{\mathrm{start}}} \gtrsim 60 \]
+      \begin{itemize}
+        \item \singlish{avakaashaya pathali (\lat{flat}) vee}: $\Omega_k \approx 0$
+        \item \singlish{kvaantam uchchaavachana} $\to$ \singlish{mandhaakiNi vala biija}
+        \item \singlish{ghanathva vishaalathvaya}:
+          $\delta \equiv \delta\rho/\rho \sim 10^{-5}$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\singlish{paLamu miniththu thuna}}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \singlish{uSNathvaya adu vana vita nyuutroona haa prootoona anupaathaya
+      sthira vee}:
+      \[ \frac{n}{p} = \exp\!\left(-\frac{\Delta m\, c^2}{k_B T}\right)
+         \;\longrightarrow\; \frac{n}{p} \approx \frac{1}{7} \]
+      \singlish{siyaluma nyuutroona hiiliyam nyaShti thuLata giya vita}:
+      \[ Y_p = \frac{2\,(n/p)}{1 + n/p} \approx 0.25 \]
+      \small\singlish{mema anaavaekiya niriikSaNa samaga hoNdin gaeLapee.}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \figcol{s03-bbn}{\singlish{skanDhaya anuva hayidrajan} 75\%,
+        \singlish{hiiliyam} 25\%}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\singlish{dhiigha miidhuma}}
+  \begin{columns}[c]
+    \begin{column}{0.4\textwidth}
+      \figcol{s04-fog}{\singlish{ilektroona matha footoona nothoraava visireyi}}
+    \end{column}
+    \begin{column}{0.57\textwidth}
+      \singlish{nidhahas ilektroona aethi thaak aalookayata dhura yaa nohaeka}:
+      \[ \lambda_{\mathrm{mfp}} = \frac{1}{n_e\,\sigma_T}, \qquad
+         \sigma_T = 6.65\times10^{-29}~\mathrm{m^2} \]
+      \singlish{uSNathvaya prasaaraNaya samaga adu vee}:
+      \[ T(z) = T_0\,(1+z) \]
+      \singlish{$T \approx 3000$~K vana vita} ($z \approx 1100$)
+      \singlish{paramaaNu saedhee; vishvaya vinividha penena bavata pathvee.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\singlish{paeraNima aalookaya}: \lat{CMB}}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \figcol{s05-cmb}{\singlish{prathisaxyoojanayen pasu nidhahas vuu aalookaya}}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{\lat{Planck} \singlish{varNaavaliya}}
+        \[ B_\nu(T) = \frac{2h\nu^3}{c^2}\,\frac{1}{e^{h\nu/k_BT} - 1} \]
+      \end{block}
+      \[ T_0 = 2.7255~\mathrm{K}, \qquad
+         \frac{\Delta T}{T} \sim 10^{-5} \]
+      \footnotesize\singlish{mema kudaa venas, adha api dhakina mandhaakiNi vala
+      aarambhayayi.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================= 3. structure and light
+\section{\singlish{vyuuha haa aalookaya}}
+
+\begin{frame}{\singlish{azduru yugaya haa vishva jaalaya}}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \singlish{guruthvaya nisaa ghanathva venas vardhanaya vee.
+      padhaarTha aaDhipathya yugayee}:
+      \[ \ddot\delta + 2H\dot\delta = 4\pi G\,\bar\rho\,\delta
+         \quad\Rightarrow\quad \delta \propto a \]
+      \singlish{vaayu valaakuLak hakuLeemata eya \lat{Jeans} dhiga ikmaviya yuthuya}:
+      \[ \lambda_J = c_s \sqrt{\frac{\pi}{G\rho}} \]
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \figcol{s06-web}{\singlish{azduru padhaarTha jaalaya: kudaa vyuuha sita vishva jaalaya dhakvaa}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\singlish{paLamu thaarakaa haa naevatha ayaniikaraNaya}}
+  \begin{columns}[T]
+    \begin{column}{0.28\textwidth}
+      \figcol{s07-firststars}{\singlish{paLamu thaarakaa jaalayee gaeta vala}}
+    \end{column}
+    \begin{column}{0.28\textwidth}
+      \figcol{s08-reionisation}{\singlish{ayaniikRtha bubuLu vishaala vee}}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \small\singlish{udhaasiina hayidrajan 21~\lat{cm} reekhaava magin mema
+      yugaya niriikSaNaya kaLa haeka}:
+      \begin{align*}
+        \delta T_b \approx 27\, x_{\mathrm{HI}}\,(1+\delta)
+          \left(\frac{1+z}{10}\right)^{1/2}& \\
+          \times\left(1 - \frac{T_\gamma}{T_S}\right)\mathrm{mK}&
+      \end{align*}
+      \singlish{\lat{SKA} dhurekShaya mema saxGNaava sithiyam karayi.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\singlish{mandhaakiNi haa apee nivasa}}
+  \begin{columns}[c]
+    \begin{column}{0.36\textwidth}
+      \figcol{s09-galaxy}{\singlish{vishva jaalaya thuLa mandhaakiNiyak}}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \figcol{s10-milkyway}{\singlish{kSiirapaThaya thuLa saura maNdalaya}}
+    \end{column}
+    \begin{column}{0.25\textwidth}
+      \small
+      \begin{itemize}
+        \item \singlish{kSiirapaThayee thaarakaa} $\sim 10^{11}$
+        \item \singlish{suuryayaa kakShaya}: $R_\odot \approx 8$~kpc
+        \item \singlish{kakShiiya kaalaya} $\approx 230$ Myr
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================== 4. today and tomorrow
+\section{\singlish{adha haa heta}}
+
+\begin{frame}{\singlish{adha vishvaya}}
+  \begin{columns}[c]
+    \begin{column}{0.4\textwidth}
+      \figcol{s12-lightcone}{\singlish{mandhaakiNi samiikShaNayaka aalooka keethuva}}
+    \end{column}
+    \begin{column}{0.57\textwidth}
+      \singlish{\lat{Planck} (2018) praDhaana paraamithi}~\cite{planck2018}:\\[4pt]
+      \begin{tabular}{@{}lc@{}}
+        \toprule
+        $H_0$ & $67.4 \pm 0.5~\mathrm{km\,s^{-1}\,Mpc^{-1}}$ \\
+        $\Omega_m$ & $0.315 \pm 0.007$ \\
+        $\Omega_\Lambda$ & $0.685 \pm 0.007$ \\
+        \singlish{vayasa} & $13.80 \pm 0.02$~\singlish{biliyana varSha} \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.6em}\par
+      \small\singlish{vishvayen 95\% kata vadaa azduru padhaarTha haa azduru shakthiyayi.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\singlish{vishvayee anaagathaya}}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \singlish{azduru shakthiyee avasThaa samiikaraNaya}:
+      \[ p = w\,\rho c^2, \qquad \rho \propto a^{-3(1+w)} \]
+      \begin{itemize}
+        \item $w = -1$: \singlish{sadhaakaalika prasaaraNaya},
+          $a \propto e^{H t}$
+        \item $w < -1$: \singlish{mahaa iriima} (\lat{Big Rip})
+        \item $\Omega_\Lambda < 0$: \singlish{mahaa hakuLuma} (\lat{Big Crunch})
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \figcol{s13-future}{\singlish{parimaaNa saaDhakaya} $a(t)$
+        \singlish{sazdahaa vividha anaagatha}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ summary
+\section*{\singlish{saaraaxshaya}}
+
+\begin{frame}{\singlish{saaraaxshaya}}
+  \centering
+  \includegraphics[width=0.82\linewidth]{overview}\par\vspace{0.5em}
+  \scriptsize
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \singlish{kaalaya} & \singlish{uSNathvaya} & \singlish{sidhuviima} \\
+    \midrule
+    $10^{-32}$~s & $10^{27}$~K & \singlish{udhdhiipanaya avasan vee} \\
+    3~\singlish{miniththu} & $10^{9}$~K & \singlish{hiiliyam nyaShti saedhee} \\
+    380\,000~\singlish{varSha} & 3000~K & \lat{CMB} \singlish{nidhahas vee} \\
+    $\sim$\,1~\singlish{biliyana varSha} & --- & \singlish{naevatha ayaniikaraNaya} \\
+    13.8~\singlish{biliyana varSha} & 2.7~K & \singlish{adha} \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{\singlish{muulaashra}}
+  \small
+  \begin{thebibliography}{9}
+  \bibitem{planck2018} Planck Collaboration, ``Planck 2018 results. VI.
+    Cosmological parameters'', \emph{A\&A} 641, A6 (2020).
+  \bibitem{ryden} B. Ryden, \emph{Introduction to Cosmology}, 2nd ed.
+    (Cambridge University Press, 2016).
+  \bibitem{furlanetto} S. R. Furlanetto, S. P. Oh and F. H. Briggs,
+    ``Cosmology at low frequencies: the 21~cm transition and the high-redshift
+    Universe'', \emph{Phys.\ Rep.} 433, 181 (2006).
+  \end{thebibliography}
+\end{frame}
+
+\begin{frame}[plain]
+  \centering\vfill
+  {\Huge\color{lsGold}\singlish{sthuthiyi!}\par}\bigskip
+  {\large\singlish{prashna?}\par}\vfill
+  {\scriptsize\color{ink!60} John Doe \quad|\quad \texttt{john.doe@example.lk}\par}
 \end{frame}
 
 \end{document}

@@ -5,3 +5,8 @@
 build/
 luasinhala-*.zip
 singlish-*.zip
+*.nav
+*.snm
+*.lof
+*.lot
+examples/**/*.pdf

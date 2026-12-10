@@ -5,12 +5,14 @@
 -- LaTeX Project Public License, either version 1.3c of this license or any
 -- later version. The latest version of this license is in
 -- https://www.latex-project.org/lppl.txt
+-- This work consists of the files luasinhala.sty, luasinhala.lua and
+-- luasinhala-lipsum.lua.
 -- Bug reports: https://github.com/Dilru1/luasinhala/issues
 --
 -- Usable standalone:   texlua luasinhala.lua "mama amma"   ->  මම අම්ම
 
 local M = {}
-M.version = "0.4.0"
+M.version = "0.4.1"
 M.date    = "2026/12/04"
 
 local HAL = "\u{0DCA}"   -- ්  al-lakuna (hal kirima)
@@ -338,7 +340,22 @@ local function lipsum_word(rnd)
   return table.concat(w)
 end
 
+-- Paragraphs 1..50 come from luasinhala-lipsum.lua: real Sinhala words
+-- from the author's prose, shuffled into new sentences. Higher numbers wrap
+-- round; the syllable generator below is only a fallback if the file is
+-- missing.
+local lipsum_data
+local function lipsum_text()
+  if lipsum_data == nil then
+    local ok, d = pcall(require, "luasinhala-lipsum")
+    lipsum_data = (ok and type(d) == "table" and #d > 0) and d or false
+  end
+  return lipsum_data
+end
+
 function M.lipsum_paragraph(n)
+  local d = lipsum_text()
+  if d then return d[(math.max(n, 1) - 1) % #d + 1] end
   local rnd, sentences = lcg(n), {}
   for _ = 1, 4 + rnd(4) do                     -- 5..8 sentences
     local words = {}

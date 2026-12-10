@@ -1,0 +1,226 @@
+% =====================================================================
+%  luasinhala template: G.C.E. (A/L) style physics model paper (Part I,
+%  multiple choice). For teachers, schools and tuition classes.
+%  Compile with LuaLaTeX (on Overleaf the included latexmkrc does this).
+%
+%  Replace everything in [square brackets] and the dummy name (John Doe).
+%  This is a model paper layout: do not present it as an official paper
+%  of the Department of Examinations.
+%
+%  A question:   \begin{question} stem ... \end{question}
+%  Its answers:  \optrow{..}{..}{..}{..}{..}   five in one row
+%                \opttwo{..}{..}{..}{..}{..}   two columns
+%                \optlist{..}{..}{..}{..}{..}  one per line
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=2.9cm, bottom=3.1cm, left=2.3cm, right=2.3cm]{geometry}
+\usepackage[font=abhaya, headfont=abhaya]{luasinhala}
+\usepackage{amsmath, amssymb}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{patterns, arrows.meta}
+\usepackage{circuitikz}
+\usepackage{lastpage}
+\usepackage{refcount}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ------------------------------------------------------- paper details
+\newcommand\papercode{AL/[2027]/01/S-I}
+\newcommand\schoolname{\singlish{[paasalee / aayathanayee nama]}}
+\newcommand\examname{\singlish{aDhyayana podhu sahathika pathra (usas peLa) aadharsha prashna pathraya}, [2027]}
+\newcommand\examnameEN{G.C.E. (Advanced Level) Model Paper, [2027]}
+\newcommand\teacher{\singlish{joon doo} (John Doe)}
+
+% ------------------------------------------- frame and running heads
+% a rounded frame on every page, with the paper code and page number
+\AddToHook{shipout/background}{%
+  \put(0,0){\begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=0.9pt, rounded corners=10pt]
+      ([xshift=1.7cm, yshift=-2.45cm]current page.north west)
+      rectangle ([xshift=-1.7cm, yshift=2.6cm]current page.south east);
+    \node[anchor=south west, font=\bfseries\small]
+      at ([xshift=1.8cm, yshift=-2.35cm]current page.north west) {\papercode};
+    \node[anchor=south, font=\small]
+      at ([yshift=-2.35cm]current page.north) {-- \thepage\ --};
+    \ifnum\value{page}<\getpagerefnumber{LastPage}\relax
+      \node[anchor=north east, font=\small]
+        at ([xshift=-1.8cm, yshift=2.45cm]current page.south east)
+        {[\singlish{iiLazga pituva balanna.}};
+    \fi
+  \end{tikzpicture}}}
+
+% --------------------------------------------------------- questions
+\newcounter{qno}
+\newenvironment{question}
+  {\stepcounter{qno}\begin{list}{\textbf{\theqno.}}%
+    {\leftmargin=2.1em \labelwidth=1.7em \labelsep=0.4em
+     \topsep=4pt \itemsep=0pt \parsep=2pt}\item}
+  {\end{list}\vspace{3pt}}
+\newcommand\opt[2]{\makebox[2.1em][l]{(#1)}#2}
+\newcommand\optrow[5]{\par
+  \begin{tabularx}{\linewidth}{@{}*{5}{X}@{}}
+    \opt1{#1} & \opt2{#2} & \opt3{#3} & \opt4{#4} & \opt5{#5}
+  \end{tabularx}\par}
+\newcommand\opttwo[5]{\par
+  \begin{tabularx}{\linewidth}{@{}XX@{}}
+    \opt1{#1} & \opt2{#2} \\[3pt] \opt3{#3} & \opt4{#4} \\[3pt] \opt5{#5} &
+  \end{tabularx}\par}
+\newcommand\optlist[5]{\par
+  \opt1{#1}\par \opt2{#2}\par \opt3{#3}\par \opt4{#4}\par \opt5{#5}\par}
+% a question with a figure on the right
+\newcommand\withfig[3][0.62]{%
+  \begin{minipage}[t]{#1\linewidth}#2\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr0.97\linewidth-#1\linewidth\relax}
+    \vspace{0pt}\centering#3\end{minipage}\par}
+
+\newcommand\unit[1]{\,\mathrm{#1}}
+
+\begin{document}
+
+% ------------------------------------------------------------- header
+\begin{center}
+  {\large\bfseries\schoolname\par}\vspace{2pt}
+  {\examname\par}
+  {\examnameEN\par}
+\end{center}
+\vspace{2pt}
+\noindent
+\begin{tikzpicture}[every node/.style={inner sep=5pt}]
+  \node[draw, rounded corners=4pt, line width=0.8pt, anchor=west, align=left]
+    (subj) at (0,0) {\large\bfseries\singlish{bhauthika vidhyaava}\quad I\\
+                     \large Physics\hspace{4.6em} I};
+  \foreach \t [count=\i] in {01, S, I}
+    \node[draw, double, rounded corners=3pt, line width=0.8pt, minimum width=1.05cm,
+          minimum height=1.05cm, font=\LARGE\bfseries] at (6.4+\i*1.25, 0) {\t};
+  \node[draw, rounded corners=4pt, line width=0.8pt, anchor=east, align=left]
+    at (\linewidth, 0) {\itshape\singlish{paeya dhekayi}\\ \itshape Two hours};
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{tikzpicture}
+  \node[draw, rounded corners=6pt, line width=0.8pt, text width=\dimexpr\linewidth-12pt,
+        inner sep=6pt] {%
+  \textbf{\singlish{upadhees}:}\par\smallskip
+  \begin{list}{$\ast$}{\leftmargin=1.4em \itemsep=1pt \parsep=0pt \topsep=0pt}
+    \item \singlish{mema prashna pathrayee prashna \textbf{10} ka, pitu \textbf{\pageref{LastPage}} ka adaxgu vee.}
+    \item \singlish{\textbf{siyaluma} prashnavalata piLithuru sapayanna.}
+    \item \singlish{piLithuru pathrayee niyamitha sThaanayee obee \textbf{vibhaaga axkaya} liyanna.}
+    \item \singlish{1 sita 10 thek vuu eka eka prashnaya sazdahaa dhii aethi (1), (2), (3), (4), (5)
+      piLithuru valin \textbf{nivaeradhi} hoo \textbf{ithaamath gaeLapena} piLithura thooraa,
+      piLithuru pathrayee kathiraya (\,$\times$\,) yodhaa lakuNu karanna.}
+  \end{list}
+  \smallskip
+  \centerline{\textbf{\singlish{gaNaka yanthra bhaavithayata idaa dhenu nolaebee.}}}
+  \centerline{$(g = 10\unit{m\,s^{-2}})$}};
+\end{tikzpicture}
+\vspace{4pt}
+
+% ========================================================== questions
+
+\begin{question}
+  \singlish{$F = k v^2$ samiikaraNayen vasthuvak matha kriyaa karana vaayu
+  prathirooDhaka balaya dhaekvee. mehi $v$ yanu veegayayi. $k$ niyathayee
+  eekaka vanuyee,}
+  \optrow{$\mathrm{kg\,m^{-1}}$}{$\mathrm{kg\,m}$}{$\mathrm{kg\,s^{-1}}$}
+         {$\mathrm{kg\,m^{-2}}$}{$\mathrm{kg}$}
+\end{question}
+
+\begin{question}
+  \withfig{%
+    \singlish{uLa $20\unit{m}$ k vuu prapaathayaka muduna sita bolayak
+    $15\unit{m\,s^{-1}}$ thiras veegayakin visi karayi. bolaya bima
+    vaedhena thaenata prapaathayee paamula sita aethi thiras dhura $x$
+    kopamaNa dha? ($t = \sqrt{2h/g}$)}
+    \optlist{$15\unit{m}$}{$20\unit{m}$}{$30\unit{m}$}{$40\unit{m}$}{$60\unit{m}$}}%
+   {\begin{tikzpicture}[scale=0.55, >=Stealth]
+      \fill[pattern=north east lines] (-0.6,0) rectangle (0,4);
+      \draw[thick] (0,0) -- (0,4) -- (-0.6,4);
+      \draw[thick] (-0.6,0) -- (7.2,0);
+      \fill (0,4) circle (3pt);
+      \draw[->] (0.15,4) -- (1.6,4) node[above, font=\small] {$15\unit{m\,s^{-1}}$};
+      \draw[dashed] (0,4) parabola (6,0);
+      \draw[<->] (-1.1,0) -- node[left, font=\small] {$20\unit{m}$} (-1.1,4);
+      \draw[<->] (0,-0.5) -- node[below, font=\small] {$x$} (6,-0.5);
+    \end{tikzpicture}}
+\end{question}
+
+\begin{question}
+  \singlish{skanDhaya $M$ haa araya $R$ vana ekaakaara thaetiyak ($I = \tfrac12 MR^2$)
+  thiras thalayak matha lissaa novii peraLee. thaetiyee}
+  $\dfrac{\text{\singlish{uththaaraNa chaalaka shakthiya}}}{\text{\singlish{muLu chaalaka shakthiya}}}$
+  \singlish{anupaathaya kumak dha?}
+  \optrow{$\dfrac13$}{$\dfrac12$}{$\dfrac23$}{$\dfrac34$}{$1$}
+\end{question}
+
+\begin{question}
+  \singlish{dhunu niyathaya $k$ vuu dhunnaka elvaa aethi skanDhaya $m$ vuu
+  vasthuvaka saraLa anuvarthii chalithayee aavartha kaalaya
+  $T = 2\pi\sqrt{m/k}$ vee. skanDhaya hathara guNayak kaLa vita navaa
+  aavartha kaalaya vanuyee,}
+  \optrow{$\dfrac{T}{4}$}{$\dfrac{T}{2}$}{$T$}{$2T$}{$4T$}
+\end{question}
+
+\begin{question}
+  \withfig{%
+    \singlish{ruupayee dhaekvena paripaThayee baetariyee abhyanthara
+    prathirooDhaya nosalakaa haeriya haeka. baetariya haraha galana Dhaaraava
+    kopamaNa dha?}
+    \optlist{$1\unit{A}$}{$2\unit{A}$}{$3\unit{A}$}{$4\unit{A}$}{$6\unit{A}$}}%
+   {\begin{circuitikz}[scale=0.62, transform shape]
+      \draw (0,0) to[battery1, l=$12\unit{V}$] (0,3)
+            to[R, l=$2\,\Omega$] (3,3) -- (4.5,3)
+            (3,3) -- (3,2.6) to[R, l_=$6\,\Omega$] (3,0.4) -- (3,0)
+            (4.5,3) -- (4.5,2.6) to[R, l=$3\,\Omega$] (4.5,0.4) -- (4.5,0)
+            -- (0,0);
+    \end{circuitikz}}
+\end{question}
+
+\begin{question}
+  \singlish{$27\,^\circ\mathrm{C}$ uSNathvayee aethi paripuurNa vaayuvak niyatha
+  piidanayee dhii $327\,^\circ\mathrm{C}$ dhakvaa rath kerei. $pV = nRT$
+  bhaavithayen $\dfrac{V_2}{V_1}$ parimaa anupaathaya soyanna.}
+  \optrow{$\dfrac12$}{$1$}{$\dfrac{327}{27}$}{$2$}{$4$}
+\end{question}
+
+\begin{question}
+  \singlish{dhigin $l$ haa eekaka dhigaka skanDhaya $\mu$ vuu aedhi thanthuvaka
+  muulika saxkhyaathaya}
+  \[ f_0 = \frac{1}{2l}\sqrt{\frac{T}{\mu}} \]
+  \singlish{vee. aathathiya $T$ hathara guNayak kaLa vita $f_0$ ta kumak sidhu vee dha?}
+  \opttwo{\singlish{hathara guNayak vee.}}{\singlish{dheguNayak vee.}}
+         {\singlish{venas novee.}}{\singlish{arDhayakata adu vee.}}
+         {\singlish{hathaven ekakata adu vee.}}
+\end{question}
+
+\begin{question}
+  \singlish{saxkhyaathaya $f$ vuu aalookaya kaaryaya shrithaya $\phi = 2.0\unit{eV}$ vuu
+  lohayak matha pathitha vee. fooToonayaka shakthiya $hf = 5.0\unit{eV}$ nam,
+  $eV_s = hf - \phi$ anuva nivaaraNa vibhavaya $V_s$ kopamaNa dha?}
+  \optrow{$2.0\unit{V}$}{$2.5\unit{V}$}{$3.0\unit{V}$}{$5.0\unit{V}$}{$7.0\unit{V}$}
+\end{question}
+
+\begin{question}
+  \singlish{arDha aayu kaalaya dhina $2$ k vuu vikiraNashiilii saampalayaka
+  nyaShti saxkhyaava $N = N_0\, e^{-\lambda t}$ lesa adu vee. dhina $6$ kata
+  pasu ithiri vana $N/N_0$ bhaagaya kumak dha?}
+  \optrow{$\dfrac12$}{$\dfrac14$}{$\dfrac16$}{$\dfrac18$}{$\dfrac{1}{16}$}
+\end{question}
+
+\begin{question}
+  \singlish{dhuuravee mandhaakiNi apen igilee yana veegaya
+  \lat{Hubble} niyamayen dhaekvee: $v = H_0\, d$. $H_0 = 70\unit{km\,s^{-1}\,Mpc^{-1}}$
+  nam, $100\unit{Mpc}$ dhurin aethi mandhaakiNiyaka veegaya kopamaNa dha?}
+  \opttwo{$70\unit{km\,s^{-1}}$}{$700\unit{km\,s^{-1}}$}{$1\,400\unit{km\,s^{-1}}$}
+         {$7\,000\unit{km\,s^{-1}}$}{$70\,000\unit{km\,s^{-1}}$}
+\end{question}
+
+\vfill
+\begin{center}$\ast\ \ast\ \ast$\end{center}
+\hfill{\footnotesize\singlish{prashna pathraya sakas kaLee}: \teacher}
+
+% Answer key for the teacher (remove before printing):
+% 1(1) 2(3) 3(3) 4(4) 5(3) 6(4) 7(2) 8(3) 9(4) 10(4)
+
+\end{document}

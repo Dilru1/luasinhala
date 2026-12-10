@@ -18,7 +18,7 @@ In Sri Lanka this romanised Sinhala is called *Singlish* (not to be confused wit
 the colloquial English of Singapore), which is why the commands are called
 `\singlish{...}` and `singlishtext`.
 
-Version 0.4.0 (2026-12-04) · LPPL 1.3c · **the mapping may still change**
+Version 0.4.1 (2026-12-10) · LPPL 1.3c · **the mapping may still change**
 
 The full manual is [`doc/luasinhala-doc.pdf`](doc/luasinhala-doc.pdf). Requires LuaLaTeX and LaTeX 2022-11-01 or newer.
 
@@ -102,7 +102,7 @@ The body text **size** itself is the usual class option: `\documentclass[11pt]{a
 | `\singlishsetheadfont[opts]{font}` | Change the heading font mid-document |
 | `\singlishprotect{name}{n}` | Never convert the first *n* braced arguments of `\name`, e.g. `\singlishprotect{term}{1}` for your own `\term{English}{sinhala}` |
 | `\singlishheading` | Put in a custom heading format (e.g. titlesec, sectsty, `\part`) to use the heading font there |
-| `\silipsum[2-4]` | Sinhala dummy text, like `\lipsum` (meaningless pseudo-words; paragraph *n* is always the same). `\silipsum*` runs paragraphs together |
+| `\silipsum[2-4]` | Sinhala dummy text, like `\lipsum`: 50 paragraphs of real Sinhala words shuffled into sentences that say nothing (paragraph *n* is always the same). `\silipsum*` runs paragraphs together |
 
 TeX commands, math (`$...$`, `\(...\)`, `\[...\]`, and environments such as `equation` and `align`), `\verb`, verbatim blocks (`verbatim`, `lstlisting`, `minted`…) and comments pass through untouched. Arguments of `\cite`, `\ref`, `\cref`, `\label`, `\url`, `\textcolor`, `\si`, `\SI`, `\qty`, `\lat` and similar commands are never converted, even when they continue on the next line.
 
@@ -150,9 +150,9 @@ Warnings about unknown letters are written to standard error with their line num
 
 ## Installing before it is in your TeX distribution
 
-Copy `tex/luasinhala.sty` and `tex/luasinhala.lua` next to your `.tex` file.
+Copy `tex/luasinhala.sty` and `tex/luasinhala.lua` (plus `tex/luasinhala-lipsum.lua` for `\silipsum`) next to your `.tex` file.
 
-**Overleaf:** upload `luasinhala.sty`, `luasinhala.lua`, `latexmkrc` and the four `.ttf` files from `fonts/` to the project's main folder, then use `\usepackage[font=abhaya, headfont=noto-sans]{luasinhala}`. A ready-made project is in [`overleaf/`](overleaf/) (`make overleaf` builds its zip): upload it via *New Project → Upload Project*.
+**Overleaf:** upload `luasinhala.sty`, `luasinhala.lua`, `luasinhala-lipsum.lua`, `latexmkrc` and the four `.ttf` files from `fonts/` to the project's main folder, then use `\usepackage[font=abhaya, headfont=noto-sans]{luasinhala}`. A ready-made project is in [`overleaf/`](overleaf/) (`make overleaf` builds its zip): upload it via *New Project → Upload Project*.
 
 ## Upgrading from `singlish` (0.2, 0.3)
 
@@ -182,7 +182,7 @@ Using luasinhala needs no citation. If it helped your work, a citation is apprec
 @software{luasinhala,
   author  = {Dehiwalage Don, Dilruwan},
   title   = {luasinhala: Sinhala phonetic input for {LuaLaTeX}},
-  version = {0.4.0},
+  version = {0.4.1},
   year    = {2026},
   doi     = {10.5281/zenodo.24753397},
   url     = {https://github.com/Dilru1/luasinhala},

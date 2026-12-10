@@ -12,7 +12,7 @@ test:
 
 overleaf:
 	rm -f luasinhala-overleaf.zip
-	zip -qj luasinhala-overleaf.zip overleaf/main.tex overleaf/latexmkrc tex/luasinhala.sty tex/luasinhala.lua fonts/*
+	zip -qj luasinhala-overleaf.zip overleaf/main.tex overleaf/latexmkrc tex/luasinhala.sty tex/luasinhala.lua tex/luasinhala-lipsum.lua fonts/*
 	@echo "built luasinhala-overleaf.zip"
 
 sample:
@@ -36,21 +36,21 @@ logo:
 # Third-party fonts are not included (CTAN keeps fonts in its own packages).
 ctan: test sample doc
 	rm -rf build && mkdir -p build/luasinhala
-	cp README.md CHANGELOG.md CITATION.cff tex/luasinhala.sty tex/luasinhala.lua build/luasinhala/
+	cp README.md CHANGELOG.md CITATION.cff tex/luasinhala.sty tex/luasinhala.lua tex/luasinhala-lipsum.lua build/luasinhala/
 	cp doc/luasinhala-doc.tex doc/luasinhala-doc.pdf doc/luasinhala-sample.tex doc/luasinhala-sample.pdf doc/mapping.md build/luasinhala/
-	mkdir -p build/luasinhala/logo && cp logo/* build/luasinhala/logo/
+	mkdir -p build/luasinhala/logo && cp logo/luasinhala-* logo/README.md build/luasinhala/logo/
 	cd build && zip -qr ../luasinhala-$(VERSION).zip luasinhala
 	@echo "built luasinhala-$(VERSION).zip"
 
 # ---------------------------------------------------------------- website
-TEMPLATES := thesis article beamer flyer
+TEMPLATES := thesis article beamer flyer alphysics
 
 # Overleaf-ready zips of the templates (package files and fonts included)
 templates:
 	rm -rf build/templates && mkdir -p build/templates docs/templates
 	for t in $(TEMPLATES); do \
 	  mkdir -p build/templates/$$t && cp -r examples/$$t/. build/templates/$$t/ && \
-	  cp tex/luasinhala.sty tex/luasinhala.lua fonts/* build/templates/$$t/ && \
+	  cp tex/luasinhala.sty tex/luasinhala.lua tex/luasinhala-lipsum.lua fonts/* build/templates/$$t/ && \
 	  (cd build/templates/$$t && rm -f *.aux *.log *.out *.toc *.nav *.snm *.pdf && \
 	   rm -f ../../../docs/templates/$$t.zip && zip -qr ../../../docs/templates/$$t.zip .); \
 	done
@@ -66,8 +66,9 @@ site: templates doc
 	pdftoppm -png -singlefile -f 1 -l 1 -scale-to-x 560 -scale-to-y -1 docs/pdf/thesis.pdf  docs/previews/thesis
 	pdftoppm -png -singlefile -f 9 -l 9 -scale-to-x 560 -scale-to-y -1 docs/pdf/thesis.pdf  docs/previews/thesis-chapter
 	pdftoppm -png -singlefile -f 1 -l 1 -scale-to-x 560 -scale-to-y -1 docs/pdf/article.pdf docs/previews/article
-	pdftoppm -png -singlefile -f 4 -l 4 -scale-to-x 720 -scale-to-y -1 docs/pdf/beamer.pdf  docs/previews/beamer
+	pdftoppm -png -singlefile -f 11 -l 11 -scale-to-x 720 -scale-to-y -1 docs/pdf/beamer.pdf  docs/previews/beamer
 	pdftoppm -png -singlefile -f 1 -l 1 -scale-to-x 560 -scale-to-y -1 docs/pdf/flyer.pdf   docs/previews/flyer
+	pdftoppm -png -singlefile -f 1 -l 1 -scale-to-x 560 -scale-to-y -1 docs/pdf/alphysics.pdf docs/previews/alphysics
 	cp doc/luasinhala-doc.pdf docs/luasinhala-doc.pdf
 	cp logo/luasinhala-logo.svg docs/assets/logo.svg
 	cp logo/luasinhala-logo-dark.svg docs/assets/logo-dark.svg

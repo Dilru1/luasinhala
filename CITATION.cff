@@ -6,7 +6,7 @@ authors:
   - given-names: Dilruwan
     family-names: Dehiwalage Don
     orcid: "https://orcid.org/0009-0005-7047-365X"
-version: 0.4.0
+version: 0.4.1
 doi: 10.5281/zenodo.24753397
 identifiers:
   - type: doi
@@ -15,7 +15,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24753398
     description: Version 0.3.0 (released as singlish)
-date-released: 2026-12-04
+date-released: 2026-12-10
 license: LPPL-1.3c
 repository-code: "https://github.com/Dilru1/luasinhala"
 url: "https://github.com/Dilru1/luasinhala"

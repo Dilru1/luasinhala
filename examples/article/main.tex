@@ -1,13 +1,13 @@
 % =====================================================================
-%  luasinhala article / research report template
+%  luasinhala article / research paper template (humanities)
 %  Compile with LuaLaTeX (on Overleaf the included latexmkrc does this).
-%  Replace everything in [square brackets].
+%  Replace everything in [square brackets] and the dummy names (John Doe).
+%  \silipsum[n] prints Sinhala dummy text: delete it and write your own.
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[font=abhaya, headfont=noto-sans, sinhalanames]{luasinhala}
-\usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
@@ -15,10 +15,10 @@
 \newcommand\term[2]{\textbf{#2} (\lat{#1})}
 \singlishprotect{term}{1}
 
-\title{\singlish{shrii laxkaavee raathri ahasee aalooka dhuuShaNaya}\\[4pt]
-  \large Light Pollution in the Night Sky of Sri Lanka}
-\author{\singlish{[kathR nama]}\\[2pt]
-  \small \singlish{[aayathanaya]}, \texttt{[email]}}
+\title{\singlish{samaaja maaDhyavala sixgliSh: sixhala ixgriisi bhaaShaa mishraNaya piLibazdha aDhyayanayak}\par\vspace{6pt}
+  \large Singlish on Social Media: A Study of Sinhala--English Code-Mixing}
+\author{\singlish{joon doo}\thanks{\singlish{[aayathanaya]}, \texttt{john.doe@example.lk}}
+  \and \singlish{jeen doo}\thanks{\singlish{[aayathanaya]}, \texttt{jane.doe@example.lk}}}
 \date{\singlish{[dhinaya]}}
 
 \begin{document}
@@ -26,56 +26,77 @@
 
 \begin{abstract}
 \begin{singlishtext}
-naagarika aalookaya nisaa raathri ahasee dhiipthiya vaedi vana bava dhanimu.
-mema lipiyee dhii shrii laxkaavee sThaana dhahayaka ahasee dhiipthiya maeniimen
-\term{light pollution}{aalooka dhuuShaNaya} thakseeru karanu laebee.
+shrii laxkaavee tharuNa paraputhra samaaja maaDhyavala sixhala vachana roomaanu
+akuren liyana athara, ixgriisi vachana dha ekama vaakyayata mishra karathi.
+mema lipiyee dhii \lat{Facebook} haa \lat{YouTube} harahaa ekathu kaLa
+satahan $2\,000$ ka \term{code-mixing}{bhaaShaa mishraNaya} rataa vishleeShaNaya
+karanu laebee.
 \end{singlishtext}
+
+\medskip\noindent
+\textbf{\singlish{praDhaana padha}:} \singlish{bhaaShaa mishraNaya, sixgliSh,
+samaaja maaDhya, samaaja vaag vidhyaava}
 \end{abstract}
 
 \section{\singlish{haezdinviima}}
 
 \begin{singlishtext}
-ahasee dhiipthiya saamaanyayen \term{magnitude per square arcsecond}{maanaya}
-eekakayen maenee. vasthuvaka dhiipthiya $F$ nam, ehi maanaya
-\end{singlishtext}
-\begin{equation}
-  m = -2.5\log_{10}\left(\frac{F}{F_0}\right)
-\end{equation}
-\begin{singlishtext}
-lesa arTha dhaekvee~\cite{falchi2016}.
+dhvibhaaShaa kathikayan eka bhaaShaavaka sita thavath bhaaShaavakata maaru
+viima \term{code-switching}{bhaaShaa maaruva} lesa hazdunvayi~\cite{gumperz1982}.
+sixhala ixgriisi mishraNaya piLibazdha vistharaathmaka aDhyayanayak
+\lat{Senaratne} visin sidhu kara aetha~\cite{senaratne2009}.\footnote{\singlish{mehi
+"sixgliSh" yana vachanaya roomaanu akuren liyana sixhalaya sazdahaa bhaavithaa vee.}}
 \end{singlishtext}
 
-\silipsum[1]
+\silipsum[12]
 
 \section{\singlish{kramaveedhaya}}
 
-\silipsum[2]
+\begin{singlishtext}
+dhaththa ekathu kiriima maasa hayak thuLa sidhu kaLemu. siyalu satahan
+\lat{Myers-Scotton} gee \term{Matrix Language Frame}{maathR bhaaShaa
+raamuva} aakRthiya anuva vargiikaraNaya kaLemu~\cite{myersscotton1993}.
+\end{singlishtext}
+
+\silipsum[13]
 
 \section{\singlish{prathiPala}}
 
 \begin{table}[ht]
   \centering
-  \caption{\singlish{sThaana anuva ahasee dhiipthiya.}}
-  \begin{tabular}{lc}
+  \caption{\singlish{mishraNa vargaya anuva satahan vyaapthiya.}}
+  \label{tab:types}
+  \begin{tabular}{lcc}
     \toprule
-    \singlish{sThaanaya} & \singlish{dhiipthiya} (mag/arcsec$^2$) \\
+    \singlish{vargaya} & \singlish{satahan} & \% \\
     \midrule
-    \singlish{koLazba} & [00.0] \\
-    \singlish{mahanuvara} & [00.0] \\
-    \singlish{haputhaLee} & [00.0] \\
+    \singlish{vaakyaya thuLa mishraNaya}   & [000] & [00.0] \\
+    \singlish{vaakya athara maaruva}       & [000] & [00.0] \\
+    \singlish{Naya vachana}         & [000] & [00.0] \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\silipsum[3]
+\begin{singlishtext}
+vagu~\ref{tab:types} hi dhaekvena paridhi, \lat{Muysken} hazdunvaa dhun
+\textbf{ruupa thuna} mema dhaththa valadha pahasuven hazdunaagatha haeka~\cite{muysken2000}.
+\end{singlishtext}
 
-\section{\singlish{nigamanaya}}
+\silipsum[14]
 
-\silipsum[4]
+\section{\singlish{saakachCaava haa nigamanaya}}
+
+\silipsum[15-16]
 
 \begin{thebibliography}{9}
-\bibitem{falchi2016} F. Falchi et al., ``The new world atlas of artificial
-  night sky brightness'', \emph{Science Advances} 2, e1600377 (2016).
+\bibitem{gumperz1982} J. J. Gumperz, \emph{Discourse Strategies}
+  (Cambridge University Press, 1982).
+\bibitem{myersscotton1993} C. Myers-Scotton, \emph{Duelling Languages:
+  Grammatical Structure in Codeswitching} (Clarendon Press, Oxford, 1993).
+\bibitem{muysken2000} P. Muysken, \emph{Bilingual Speech: A Typology of
+  Code-Mixing} (Cambridge University Press, 2000).
+\bibitem{senaratne2009} C. D. Senaratne, \emph{Sinhala--English Code-Mixing
+  in Sri Lanka: A Sociolinguistic Study} (LOT, Utrecht, 2009).
 \end{thebibliography}
 
 \end{document}
